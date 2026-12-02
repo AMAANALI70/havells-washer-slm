@@ -16,9 +16,9 @@ finish if it passes the full contract validator.
 | Set | Frozen student | Frozen + constrained | **Fine-tuned on paraphrases** | Fine-tuned + constrained |
 | --- | --- | --- | --- | --- |
 | v10 test (3,946) | — | — | 3,632 (92.0%) | 3,635 (92.1%) |
-| Fresh team-written set (130 gold) | 63 (48.5%) | — | **85 (65.4%)** | 85 (65.4%) |
-| Invalid outputs, fresh set (200) | 27 | — | 9 | **0** |
-| Held-back natural rewrites | 604/972 (62.1%) | — | 884/987 (89.6%) | 884/987 |
+| Fresh team-written set (130 gold) | 63 (48.5%) | 63 (48.5%) | **85 (65.4%)** | 85 (65.4%) |
+| Invalid outputs, fresh set (200) | 27 | **0** | 9 | **0** |
+| Held-back natural rewrites | 604/972 (62.1%) | 612/972 (63.0%) | 884/987 (89.6%) | 884/987 |
 | Wording challenge (140) | 65 | 65 | **81** | 81 |
 | Targeted holdout (114) | 52 | 52 | 64 | 64 |
 | 30 hand-written requests (draft labels) | 8 | 8 | 10 | 10 |
@@ -27,8 +27,10 @@ finish if it passes the full contract validator.
   2 epochs (2,366 updates) from the frozen student on v10 train + 7,967 paraphrases, epoch selected on
   validation and held-back paraphrases (Kaggle, 956 s on one T4). Held-back rows are the paraphrases of ~10% of
   source requests; the frozen student's 604/972 was measured on the encoder's 972-row version of that split.
-- **Constrained decoding removes malformed outputs** (invalid 27 → 0 frozen, 9 → 0 fine-tuned) but does not
-  change accuracy: the requests it repairs were wrong in meaning as well.
+- **Constrained decoding removes malformed outputs** (fresh set: invalid 27 → 0 frozen, 9 → 0 fine-tuned) but
+  barely changes accuracy (+8 on the frozen student's held-back rewrites, no change elsewhere): most requests it
+  repairs were wrong in meaning as well. For the frozen student it also reduced missed starts on the fresh set
+  from 22 to 15 through the decision layer; unsafe motor starts stayed at 8.
 - Historical frozen-student score on the original synthetic suite with earlier labels: 3,322/3,946 (84.19%).
 - Safety through the decision layer for the fine-tuned student has not been scored yet.
 
