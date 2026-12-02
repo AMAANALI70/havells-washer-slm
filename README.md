@@ -52,8 +52,7 @@ was built in parallel. With verified Qwen paraphrases it reached 94.8% on the sy
 the fresh set with 4 unsafe motor starts, against BERT-mini's 73.1% with 1 unsafe start at 11.3 MB. BERT-mini
 is retained; the BERT-small work remains in the repository history (`git log -- approach3_bert_small_int4`).
 
-## Approach 1: distilled TinyStories generator (simran-kalkeri)
-
+## Approach 1: distilled TinyStories generator 
 Teacher–student knowledge distillation. A fine-tuned Qwen3-4B teacher runs offline only; a 19.7M-parameter
 causal student writes the command on the device. Details, scripts and results: [`approach1_distilled_student/`](approach1_distilled_student/README.md).
 
@@ -88,7 +87,7 @@ Key results (fine-tuned + constrained decoding):
 
 Full tables: [`approach1_distilled_student/README.md`](approach1_distilled_student/README.md).
 
-## Approach 2: BERT-mini V10.5 + deterministic safety gate (AMAANALI70)
+## Approach 2: BERT-mini V10.5 + deterministic safety gate 
 
 Full snapshot with code, models (ONNX, Git LFS), diagrams, Studio and the feasibility firmware: [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md).
 
