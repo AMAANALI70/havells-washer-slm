@@ -99,11 +99,32 @@ studio/            browser Studio: ONNX inference, rules, gate, Web Serial link 
 docs/              architecture, dataset guide and lineage, diagrams, review briefing
 ```
 
-## Not included in this public repository
+## Data, models and notes (private repository)
 
-- **The v10 dataset splits and the Qwen paraphrase data** (synthetic, generated from the Lloyd catalogue
-  inventory) and **model weights** (4-bit BERT-small 19.6 MB, BERT-mini ONNX). Available on request for review.
-- The source catalogue PDF and internal working notes.
+| Path | Contents |
+| --- | --- |
+| `data/encoder_catalogue_v10_20261111/` | Frozen v10 splits: 29,880 train, 3,939 validation, 3,946 test, with manifest and hashes |
+| `data/qwen_paraphrases_20261202/` | 8,554 parser-verified paraphrases + 1,652 refusals; `aug_val.jsonl` is the 972-row held-back set |
+| `models/bert-small-v10-int4qat-aug-20261202/` | **Current best**: `model-int4.safetensors` (19.6 MB packed INT4), config, tokenizer, INT4 manifest, per-request predictions |
+| `models/bert-small-v10-int4qat-20261201/`, `models/bert-small-v10-6ep-20261201/` | Earlier BERT-small candidates (packed INT4 + configs and predictions) |
+| `models/tinystories-student-frozen/` | Config and tokenizer of the distilled TinyStories generator (19.7M params) used for comparison |
+
+**Full-precision weights are not stored here** (about 120 MB each). They exist and can be shared on request:
+
+| Model | FP32 file | SHA-256 |
+| --- | --- | --- |
+| BERT-small INT4 QAT + paraphrases (current best) | `model.safetensors`, 119,996,700 bytes | `ca686d82b3a57de33fdad8c02a207870228f7c626c741afd2a271635b7fa1fe1` |
+| BERT-small INT4 QAT | `model.safetensors`, 119,996,700 bytes | `3c6fbad5267408d546ee09422b93c4e3feadbf9715aeed8d8668e0adda64e643` |
+| BERT-small 6 epochs (post-training INT4) | `model.safetensors`, 119,996,700 bytes | `4f8ad6afd7f38eb30b6e8d3bc3465c94feadef018b2e86191ac791914cbdab5c` |
+| TinyStories student | `model.safetensors`, 78,821,312 bytes | `50be47755916e4d92616a74f84dabbcb26445cd7c47577106a25221d7b0e5d0b` |
+
+The packed INT4 files are what the device uses; `encoder/export_encoder_int4_20261201.py` unpacks them for
+evaluation, so every reported INT4 score can be reproduced from this repository alone.
+| `docs/Lloyd-Washing-Machine-Catalogue.pdf` | Source catalogue used to build the command schema and synthetic data |
+| `docs/internal/` | Full working log (`PROGRESS.md`) and project instructions (`AGENTS.md`) |
+
+Weight files and the PDF are stored with **Git LFS**: run `git lfs install` before cloning.
+The BERT-mini ONNX models are not in this repository; see the original repository above.
 
 ## Honest limits
 

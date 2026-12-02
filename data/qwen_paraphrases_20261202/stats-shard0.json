@@ -1,0 +1,11 @@
+{
+ "generated": 5984,
+ "parser_disagrees": 1713,
+ "kept": 4258,
+ "duplicates_train_input": 4,
+ "duplicate_candidate": 9,
+ "unsafe_generated": 2560,
+ "unsafe_duplicate_candidate": 211,
+ "unsafe_parser_disagrees": 697,
+ "unsafe_kept": 1652
+}

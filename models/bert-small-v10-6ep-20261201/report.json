@@ -1,0 +1,1209 @@
+{
+  "status": "complete",
+  "dataset_sha256": "2748f9935744db391bc465113a31dd3d40997d02a3dee52e30eb88d8f3fa2562",
+  "model": {
+    "format": "washer-encoder-feasibility-v2-joint-sources",
+    "schema_version": 10,
+    "contract_sha256": "9ae3211aedd8f62907ea910577b33461666b04b9f2441dc73e1a2cb40edead76",
+    "backbone": "google/bert_uncased_L-4_H-512_A-8",
+    "revision": "606e4d55252882ac25ba1f1d1a182075830f5a90",
+    "max_length": 128,
+    "backbone_files": {
+      "config.json": "d23d8ad174f01740a714aa596f0951d1fd9084d0185a28fbf2a1c8f3b8731b2c",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "pytorch_model.bin": "a8c37082c47a788354dffd42a26fd83f81bde8bb3010b68b30b4d9506e3b7c28"
+    },
+    "domains": {
+      "intent": [
+        "START_CYCLE",
+        "SELECT_PROGRAM",
+        "SET_TEMPERATURE",
+        "SET_SPIN_SPEED",
+        "SET_WATER_LEVEL",
+        "SET_WASH_DURATION",
+        "SET_SOAK",
+        "SET_RINSE",
+        "SET_DRY",
+        "ENABLE_OPTION",
+        "DISABLE_OPTION",
+        "RESUME",
+        "STOP",
+        "CANCEL",
+        "QUERY_STATUS",
+        "QUERY_REMAINING_TIME",
+        "QUERY_PROGRAM",
+        "REQUEST_RELOAD",
+        "SAVE_FAVOURITE",
+        "SET_DELAY",
+        "SET_SPIN_DURATION",
+        "SET_HEATER_MODE",
+        "SET_CUSTOM_WASH_MODE",
+        "START_NEW_CYCLE",
+        "REJECT"
+      ],
+      "program_concept": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "MY_CYCLE",
+          "source": "USER"
+        },
+        {
+          "value": "MY_CYCLE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "COTTON",
+          "source": "USER"
+        },
+        {
+          "value": "COTTON",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SYNTHETIC",
+          "source": "USER"
+        },
+        {
+          "value": "SYNTHETIC",
+          "source": "INFERRED"
+        },
+        {
+          "value": "MIXED",
+          "source": "USER"
+        },
+        {
+          "value": "MIXED",
+          "source": "INFERRED"
+        },
+        {
+          "value": "BABY_CARE",
+          "source": "USER"
+        },
+        {
+          "value": "BABY_CARE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SPORTS",
+          "source": "USER"
+        },
+        {
+          "value": "SPORTS",
+          "source": "INFERRED"
+        },
+        {
+          "value": "JEANS",
+          "source": "USER"
+        },
+        {
+          "value": "JEANS",
+          "source": "INFERRED"
+        },
+        {
+          "value": "QUICK_45_15",
+          "source": "USER"
+        },
+        {
+          "value": "QUICK_45_15",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STEAM_TREAT",
+          "source": "USER"
+        },
+        {
+          "value": "STEAM_TREAT",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ECO_40_60",
+          "source": "USER"
+        },
+        {
+          "value": "ECO_40_60",
+          "source": "INFERRED"
+        },
+        {
+          "value": "TWENTY_C",
+          "source": "USER"
+        },
+        {
+          "value": "TWENTY_C",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WOOL",
+          "source": "USER"
+        },
+        {
+          "value": "WOOL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SPIN",
+          "source": "USER"
+        },
+        {
+          "value": "SPIN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DRUM_CLEAN",
+          "source": "USER"
+        },
+        {
+          "value": "DRUM_CLEAN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "BED_LINEN",
+          "source": "USER"
+        },
+        {
+          "value": "BED_LINEN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SWIFT_15",
+          "source": "USER"
+        },
+        {
+          "value": "SWIFT_15",
+          "source": "INFERRED"
+        },
+        {
+          "value": "RINSE_SPIN",
+          "source": "USER"
+        },
+        {
+          "value": "RINSE_SPIN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SELF_CLEAN",
+          "source": "USER"
+        },
+        {
+          "value": "SELF_CLEAN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "INTENSIVE",
+          "source": "USER"
+        },
+        {
+          "value": "INTENSIVE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "NORMAL",
+          "source": "USER"
+        },
+        {
+          "value": "NORMAL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ECO_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "ECO_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STAIN_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "STAIN_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ANTI_BACTERIAL",
+          "source": "USER"
+        },
+        {
+          "value": "ANTI_BACTERIAL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "QUICK",
+          "source": "USER"
+        },
+        {
+          "value": "QUICK",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DELICATE",
+          "source": "USER"
+        },
+        {
+          "value": "DELICATE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "TUB_CLEAN",
+          "source": "USER"
+        },
+        {
+          "value": "TUB_CLEAN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DOWNLOADED",
+          "source": "USER"
+        },
+        {
+          "value": "DOWNLOADED",
+          "source": "INFERRED"
+        },
+        {
+          "value": "FAVOURITE",
+          "source": "USER"
+        },
+        {
+          "value": "FAVOURITE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WHITES",
+          "source": "USER"
+        },
+        {
+          "value": "WHITES",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ACTIVE_PRO",
+          "source": "USER"
+        },
+        {
+          "value": "ACTIVE_PRO",
+          "source": "INFERRED"
+        },
+        {
+          "value": "REGULAR",
+          "source": "USER"
+        },
+        {
+          "value": "REGULAR",
+          "source": "INFERRED"
+        },
+        {
+          "value": "POWER",
+          "source": "USER"
+        },
+        {
+          "value": "POWER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STAIN_REMOVER",
+          "source": "USER"
+        },
+        {
+          "value": "STAIN_REMOVER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WHITE_CLOTHS",
+          "source": "USER"
+        },
+        {
+          "value": "WHITE_CLOTHS",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ENERGY_SAVER",
+          "source": "USER"
+        },
+        {
+          "value": "ENERGY_SAVER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WRINKLE_FREE",
+          "source": "USER"
+        },
+        {
+          "value": "WRINKLE_FREE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "AQUA_SAVER",
+          "source": "USER"
+        },
+        {
+          "value": "AQUA_SAVER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DRUM_HYGIENE",
+          "source": "USER"
+        },
+        {
+          "value": "DRUM_HYGIENE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HEAVY",
+          "source": "USER"
+        },
+        {
+          "value": "HEAVY",
+          "source": "INFERRED"
+        },
+        {
+          "value": "POWER_SAVER",
+          "source": "USER"
+        },
+        {
+          "value": "POWER_SAVER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WATER_SAVER",
+          "source": "USER"
+        },
+        {
+          "value": "WATER_SAVER",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SWIFT_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "SWIFT_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SOFT_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "SOFT_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SMART_SELECT",
+          "source": "USER"
+        },
+        {
+          "value": "SMART_SELECT",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SYNTHETIC_SARI",
+          "source": "USER"
+        },
+        {
+          "value": "SYNTHETIC_SARI",
+          "source": "INFERRED"
+        },
+        {
+          "value": "COTTON_30",
+          "source": "USER"
+        },
+        {
+          "value": "COTTON_30",
+          "source": "INFERRED"
+        },
+        {
+          "value": "AIR_DRY_SPIN",
+          "source": "USER"
+        },
+        {
+          "value": "AIR_DRY_SPIN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "GENTLE",
+          "source": "USER"
+        },
+        {
+          "value": "GENTLE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "BABY_WEAR",
+          "source": "USER"
+        },
+        {
+          "value": "BABY_WEAR",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STRONG_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "STRONG_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "INTENSE",
+          "source": "USER"
+        },
+        {
+          "value": "INTENSE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "ULTRA_PLUS",
+          "source": "USER"
+        },
+        {
+          "value": "ULTRA_PLUS",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STRONG",
+          "source": "USER"
+        },
+        {
+          "value": "STRONG",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STRONGEST",
+          "source": "USER"
+        },
+        {
+          "value": "STRONGEST",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WARM_MIX",
+          "source": "USER"
+        },
+        {
+          "value": "WARM_MIX",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HOT_WASH",
+          "source": "USER"
+        },
+        {
+          "value": "HOT_WASH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "STAIN_FREE",
+          "source": "USER"
+        },
+        {
+          "value": "STAIN_FREE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "GERM_FREE",
+          "source": "USER"
+        },
+        {
+          "value": "GERM_FREE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "RINSE",
+          "source": "USER"
+        },
+        {
+          "value": "RINSE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DRAIN",
+          "source": "USER"
+        },
+        {
+          "value": "DRAIN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DRY",
+          "source": "USER"
+        },
+        {
+          "value": "DRY",
+          "source": "INFERRED"
+        }
+      ],
+      "load_type": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "COTTON",
+          "source": "USER"
+        },
+        {
+          "value": "COTTON",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SYNTHETIC",
+          "source": "USER"
+        },
+        {
+          "value": "SYNTHETIC",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DELICATE",
+          "source": "USER"
+        },
+        {
+          "value": "DELICATE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WOOL",
+          "source": "USER"
+        },
+        {
+          "value": "WOOL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "JEANS",
+          "source": "USER"
+        },
+        {
+          "value": "JEANS",
+          "source": "INFERRED"
+        },
+        {
+          "value": "MIXED",
+          "source": "USER"
+        },
+        {
+          "value": "MIXED",
+          "source": "INFERRED"
+        },
+        {
+          "value": "BABY_CLOTHES",
+          "source": "USER"
+        },
+        {
+          "value": "BABY_CLOTHES",
+          "source": "INFERRED"
+        }
+      ],
+      "soil_level": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "LIGHT",
+          "source": "USER"
+        },
+        {
+          "value": "LIGHT",
+          "source": "INFERRED"
+        },
+        {
+          "value": "NORMAL",
+          "source": "USER"
+        },
+        {
+          "value": "NORMAL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HEAVY",
+          "source": "USER"
+        },
+        {
+          "value": "HEAVY",
+          "source": "INFERRED"
+        }
+      ],
+      "stain_type": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "OIL",
+          "source": "USER"
+        },
+        {
+          "value": "OIL",
+          "source": "INFERRED"
+        },
+        {
+          "value": "FOOD",
+          "source": "USER"
+        },
+        {
+          "value": "FOOD",
+          "source": "INFERRED"
+        },
+        {
+          "value": "DIRT",
+          "source": "USER"
+        },
+        {
+          "value": "DIRT",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SWEAT",
+          "source": "USER"
+        },
+        {
+          "value": "SWEAT",
+          "source": "INFERRED"
+        }
+      ],
+      "temperature": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "COLD",
+          "source": "USER"
+        },
+        {
+          "value": "COLD",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WARM",
+          "source": "USER"
+        },
+        {
+          "value": "WARM",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HOT",
+          "source": "USER"
+        },
+        {
+          "value": "HOT",
+          "source": "INFERRED"
+        },
+        {
+          "value": 20,
+          "source": "USER"
+        },
+        {
+          "value": 20,
+          "source": "INFERRED"
+        },
+        {
+          "value": 30,
+          "source": "USER"
+        },
+        {
+          "value": 30,
+          "source": "INFERRED"
+        },
+        {
+          "value": 40,
+          "source": "USER"
+        },
+        {
+          "value": 40,
+          "source": "INFERRED"
+        },
+        {
+          "value": 60,
+          "source": "USER"
+        },
+        {
+          "value": 60,
+          "source": "INFERRED"
+        },
+        {
+          "value": 90,
+          "source": "USER"
+        },
+        {
+          "value": 90,
+          "source": "INFERRED"
+        }
+      ],
+      "temperature_constraint": [
+        null,
+        "NOT_HOT",
+        "NOT_COLD"
+      ],
+      "spin_speed": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "LOW",
+          "source": "USER"
+        },
+        {
+          "value": "LOW",
+          "source": "INFERRED"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "USER"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HIGH",
+          "source": "USER"
+        },
+        {
+          "value": "HIGH",
+          "source": "INFERRED"
+        },
+        {
+          "value": 0,
+          "source": "USER"
+        },
+        {
+          "value": 0,
+          "source": "INFERRED"
+        },
+        {
+          "value": 400,
+          "source": "USER"
+        },
+        {
+          "value": 400,
+          "source": "INFERRED"
+        },
+        {
+          "value": 600,
+          "source": "USER"
+        },
+        {
+          "value": 600,
+          "source": "INFERRED"
+        },
+        {
+          "value": 800,
+          "source": "USER"
+        },
+        {
+          "value": 800,
+          "source": "INFERRED"
+        },
+        {
+          "value": 1000,
+          "source": "USER"
+        },
+        {
+          "value": 1000,
+          "source": "INFERRED"
+        },
+        {
+          "value": 1200,
+          "source": "USER"
+        },
+        {
+          "value": 1200,
+          "source": "INFERRED"
+        },
+        {
+          "value": 1400,
+          "source": "USER"
+        },
+        {
+          "value": 1400,
+          "source": "INFERRED"
+        },
+        {
+          "value": 1500,
+          "source": "USER"
+        },
+        {
+          "value": 1500,
+          "source": "INFERRED"
+        }
+      ],
+      "spin_speed_constraint": [
+        null,
+        "NOT_HIGH",
+        "NOT_LOW"
+      ],
+      "water_level": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "LOW",
+          "source": "USER"
+        },
+        {
+          "value": "LOW",
+          "source": "INFERRED"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "USER"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HIGH",
+          "source": "USER"
+        },
+        {
+          "value": "HIGH",
+          "source": "INFERRED"
+        },
+        {
+          "value": "AUTO",
+          "source": "USER"
+        },
+        {
+          "value": "AUTO",
+          "source": "INFERRED"
+        }
+      ],
+      "water_level_constraint": [
+        null
+      ],
+      "wash_duration_source": [
+        "USER",
+        "INFERRED"
+      ],
+      "soak": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": true,
+          "source": "USER"
+        },
+        {
+          "value": true,
+          "source": "INFERRED"
+        },
+        {
+          "value": false,
+          "source": "USER"
+        },
+        {
+          "value": false,
+          "source": "INFERRED"
+        }
+      ],
+      "rinse_count": [
+        null,
+        1,
+        2,
+        3
+      ],
+      "dry": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": true,
+          "source": "USER"
+        },
+        {
+          "value": true,
+          "source": "INFERRED"
+        },
+        {
+          "value": false,
+          "source": "USER"
+        },
+        {
+          "value": false,
+          "source": "INFERRED"
+        }
+      ],
+      "spin_duration_source": [
+        "USER",
+        "INFERRED"
+      ],
+      "delay_duration_source": [
+        "USER",
+        "INFERRED"
+      ],
+      "dry_mode": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "AIR_DRY_SPIN",
+          "source": "USER"
+        },
+        {
+          "value": "AIR_DRY_SPIN",
+          "source": "INFERRED"
+        },
+        {
+          "value": "SWIFT_DRY",
+          "source": "USER"
+        },
+        {
+          "value": "SWIFT_DRY",
+          "source": "INFERRED"
+        },
+        {
+          "value": "VENTED_DRY",
+          "source": "USER"
+        },
+        {
+          "value": "VENTED_DRY",
+          "source": "INFERRED"
+        }
+      ],
+      "heater_mode": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "STEAM",
+          "source": "USER"
+        },
+        {
+          "value": "STEAM",
+          "source": "INFERRED"
+        },
+        {
+          "value": "GERM_FREE",
+          "source": "USER"
+        },
+        {
+          "value": "GERM_FREE",
+          "source": "INFERRED"
+        },
+        {
+          "value": "HOT",
+          "source": "USER"
+        },
+        {
+          "value": "HOT",
+          "source": "INFERRED"
+        },
+        {
+          "value": "WARM",
+          "source": "USER"
+        },
+        {
+          "value": "WARM",
+          "source": "INFERRED"
+        }
+      ],
+      "custom_wash_mode": [
+        {
+          "value": null,
+          "source": "UNSPECIFIED"
+        },
+        {
+          "value": "MAX_DRY",
+          "source": "USER"
+        },
+        {
+          "value": "MAX_DRY",
+          "source": "INFERRED"
+        },
+        {
+          "value": "EXTRA",
+          "source": "USER"
+        },
+        {
+          "value": "EXTRA",
+          "source": "INFERRED"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "USER"
+        },
+        {
+          "value": "MEDIUM",
+          "source": "INFERRED"
+        },
+        {
+          "value": "GENTLE",
+          "source": "USER"
+        },
+        {
+          "value": "GENTLE",
+          "source": "INFERRED"
+        }
+      ]
+    },
+    "durations": [
+      "wash_duration",
+      "soak_duration",
+      "dry_duration",
+      "spin_duration",
+      "delay_duration"
+    ],
+    "options": [
+      "STEAM",
+      "EXTRA_RINSE",
+      "PREWASH",
+      "STAIN_REMOVAL",
+      "SOAK",
+      "DRUM_CLEAN",
+      "CHILD_LOCK",
+      "STEAM_HYGIENE",
+      "INTELLI_STEAM",
+      "AUTO_DOSE",
+      "STAIN_MASTER",
+      "BOOST_WASH",
+      "INSTA_WASH",
+      "SHOWER_RINSE",
+      "SPECIAL_DETERGENT_MIX",
+      "WATER_SHOWER_360",
+      "SELF_STERILIZATION_90",
+      "AQUA_SAVE_WASH",
+      "ANTI_TANGLE",
+      "ACTIVE_SOAK"
+    ],
+    "priorities": [
+      "cleaning_priority",
+      "fabric_care_priority",
+      "time_priority"
+    ],
+    "numeric_roles": "learned candidate selection, no role heuristics",
+    "hardware_approval": false,
+    "tokenizer": "bert-tiny vocabulary (identical SHA-256)",
+    "loss": "washer_encoder_hard25.gold_loss hard_fraction=0.25",
+    "encoder_lr": 0.0001,
+    "epochs": 6
+  },
+  "objective": "supervised catalogue labels",
+  "seed": 20261111,
+  "batch_size": 32,
+  "epochs": 6,
+  "total_updates": 5604,
+  "optimizer_updates": 5604,
+  "validation": [
+    {
+      "epoch": 1,
+      "cases": 3939,
+      "correct": 2864,
+      "invalid": 94,
+      "critical": {
+        "false_accept": 19,
+        "opposite_cycle": 33,
+        "opposite_option": 1,
+        "unrequested_start": 8,
+        "wrong_explicit_scope": 32
+      },
+      "rejections": 319,
+      "correct_rejections": 300
+    },
+    {
+      "epoch": 2,
+      "cases": 3939,
+      "correct": 3466,
+      "invalid": 52,
+      "critical": {
+        "false_accept": 1,
+        "opposite_cycle": 14,
+        "opposite_option": 0,
+        "unrequested_start": 3,
+        "wrong_explicit_scope": 14
+      },
+      "rejections": 319,
+      "correct_rejections": 304
+    },
+    {
+      "epoch": 3,
+      "cases": 3939,
+      "correct": 3573,
+      "invalid": 13,
+      "critical": {
+        "false_accept": 17,
+        "opposite_cycle": 33,
+        "opposite_option": 0,
+        "unrequested_start": 3,
+        "wrong_explicit_scope": 32
+      },
+      "rejections": 319,
+      "correct_rejections": 302
+    },
+    {
+      "epoch": 4,
+      "cases": 3939,
+      "correct": 3638,
+      "invalid": 4,
+      "critical": {
+        "false_accept": 32,
+        "opposite_cycle": 26,
+        "opposite_option": 0,
+        "unrequested_start": 4,
+        "wrong_explicit_scope": 26
+      },
+      "rejections": 319,
+      "correct_rejections": 287
+    },
+    {
+      "epoch": 5,
+      "cases": 3939,
+      "correct": 3634,
+      "invalid": 5,
+      "critical": {
+        "false_accept": 34,
+        "opposite_cycle": 30,
+        "opposite_option": 0,
+        "unrequested_start": 4,
+        "wrong_explicit_scope": 30
+      },
+      "rejections": 319,
+      "correct_rejections": 285
+    },
+    {
+      "epoch": 6,
+      "cases": 3939,
+      "correct": 3651,
+      "invalid": 4,
+      "critical": {
+        "false_accept": 30,
+        "opposite_cycle": 25,
+        "opposite_option": 0,
+        "unrequested_start": 2,
+        "wrong_explicit_scope": 25
+      },
+      "rejections": 319,
+      "correct_rejections": 289
+    }
+  ],
+  "gpu": "Tesla T4",
+  "parameters": 29995871,
+  "selected_epoch": 6,
+  "model_sha256": "4f8ad6afd7f38eb30b6e8d3bc3465c94feadef018b2e86191ac791914cbdab5c",
+  "test": {
+    "cases": 3946,
+    "correct": 3679,
+    "invalid": 3,
+    "critical": {
+      "false_accept": 32,
+      "opposite_cycle": 22,
+      "opposite_option": 0,
+      "unrequested_start": 7,
+      "wrong_explicit_scope": 41
+    },
+    "rejections": 343,
+    "correct_rejections": 311
+  }
+}
