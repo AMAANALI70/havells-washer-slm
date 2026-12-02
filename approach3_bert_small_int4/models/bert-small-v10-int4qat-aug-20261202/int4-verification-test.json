@@ -1,7 +1,0 @@
-{
- "split": "test",
- "correct": 3742,
- "cases": 3946,
- "invalid": 11,
- "matches_saved_kaggle_int4_predictions": 3946
-}

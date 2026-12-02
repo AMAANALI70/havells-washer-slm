@@ -1,7 +1,0 @@
-{
- "split": "train-sample",
- "correct": 3961,
- "cases": 4000,
- "invalid": 0,
- "matches_saved_kaggle_int4_predictions": null
-}

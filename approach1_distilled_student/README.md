@@ -24,7 +24,7 @@ token (about 50–80 per command) and is harder to compress to 4-bit.
   at every step only tokens that keep the output a valid prefix of a well-formed v10 command are allowed, and a
   command can only finish if it passes the full contract validator. No retraining.
 - **Fine-tuning on the verified Qwen paraphrases** ([`scripts/train_student_paraphrases_20261202.py`](scripts/train_student_paraphrases_20261202.py),
-  Kaggle cell alongside): v10 train + the same paraphrases as approach 3, same held-back split.
+  Kaggle cell alongside): v10 train + the verified Qwen paraphrases in `data/qwen_paraphrases_20261202/`, with a held-back split.
 
 ## Contents
 

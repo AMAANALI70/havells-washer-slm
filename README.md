@@ -36,7 +36,6 @@ setting the model did not produce; it only accepts, suppresses, holds or rejects
 | --- | --- | --- | --- | --- |
 | 1 | **Distilled generator** | TinyStories causal LM (19.7M params) distilled from a fine-tuned Qwen3-4B teacher; writes compact command JSON | [simran-kalkeri](https://github.com/simran-kalkeri) | [`approach1_distilled_student/`](approach1_distilled_student/README.md) |
 | 2 | **BERT-mini + safety gate** | BERT-mini encoder (11.2M params) with 39 structured heads, INT8+INT16 (11.3 MB) | [AMAANALI70](https://github.com/AMAANALI70) | [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md) |
-| 3 | **BERT-small 4-bit + verified paraphrases** | BERT-small encoder (30M params) with structured heads for all 40 fields, 4-bit quantization-aware training (19.6 MB) | [simran-kalkeri](https://github.com/simran-kalkeri) | [`approach3_bert_small_int4/`](approach3_bert_small_int4/README.md) |
 
 ### Head-to-head on fresh team-written sentences
 
@@ -47,18 +46,19 @@ exact match: all 40 fields, or the rejection, must be right.
 | Approach / model | Weights | Exact match (130) | Intent | Rejections caught | Unsafe motor starts (200) |
 | --- | --- | --- | --- | --- | --- |
 | 2 · BERT-mini V10.5, INT8+INT16 | 11.3 MB | **73.1%** (95) | 83.8% | 27/39 | **1** |
-| 3 · BERT-small, 4-bit QAT + Qwen paraphrases | 19.6 MB | 70.0% (91) | 86.2% | 30/39 | 4 |
-| 3 · BERT-small, 4-bit QAT (before paraphrases) | 19.6 MB | 51.5% (67) | 68.5% | 18/39 | 5 |
-| 3 · BERT-small, 4-bit post-training | 19.6 MB | 46.2% (60) | 66.2% | 15/39 | 5 |
 | 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 8 |
 
-Approach 2 figures are from its own evaluation (seed 42, current gate). Approaches 1 and 3 were scored with
+Approach 2 figures are from its own evaluation (seed 42, current gate). Approach 1 was scored with
 [`evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py`](evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py);
 per-request predictions are in [`evaluation/results/`](evaluation/results/).
 
-Main lesson shared by approaches 2 and 3: **synthetic test accuracy (≈ 93–95%) does not transfer to real
-wording by itself**; augmentation with natural phrasing is what moved the fresh-set score from ≈ 50–55% to
-≈ 70–73%.
+Main lesson: **synthetic test accuracy (≈ 93%) does not transfer to real wording by itself**; augmentation
+with natural phrasing is what moved the BERT encoder's fresh-set score from ≈ 55% to ≈ 73%.
+
+**Why one encoder.** A second encoder, BERT-small (30M parameters, 4-bit quantization-aware training, 19.6 MB),
+was built in parallel. With verified Qwen paraphrases it reached 94.8% on the synthetic v10 test but 70.0% on
+the fresh set with 4 unsafe motor starts, against BERT-mini's 73.1% with 1 unsafe start at 11.3 MB. BERT-mini
+is retained; the BERT-small work remains in the repository history (`git log -- approach3_bert_small_int4`).
 
 ## Repository layout
 
@@ -71,12 +71,11 @@ docs/                         COMMON  architecture, dataset guide and lineage, c
 firmware/                     COMMON  ESP32 BERT-tiny INT4 inference engine (earlier milestone on ESP32-WROOM-32)
 approach1_distilled_student/  Approach 1 — TinyStories student, constrained decoding, paraphrase fine-tuning
 approach2_bert_mini_v10/      Approach 2 — BERT-mini V10.5, ONNX models, gate + C++11 port, Studio, ESP32 feasibility test
-approach3_bert_small_int4/    Approach 3 — BERT-small encoder, INT4 QAT, packed INT4 models, results, model cards
 ```
 
 Approach 2 is a self-contained snapshot of [AMAANALI70/SLM](https://github.com/AMAANALI70/SLM) and keeps its
 own copy of the gate and C++11 port for reproducibility; `decision_layer/python/` is the same gate version,
-used for cross-approach scoring.
+used to score the other approach.
 
 ## Common data
 
@@ -96,7 +95,7 @@ listed by hash in each approach README and are not stored in the repository.
 ## Limits
 
 - **Not yet measured on the ESP32-S3.** Model sizes are weight sizes, not on-device measurements.
-- **About 27–30% of fresh real-wording commands are not fully right** for the best models: "set vs start"
+- **About 27% of fresh real-wording commands are not fully right** for the best model: "set vs start"
   ("add a 15-minute soak"), negations ("don't spin", "aren't delicate"), self-corrections and some questions.
   The decision layer stops most but not all of these.
 - **Some requests are not representable in the v10 schema** ("below 1000 rpm", "water level 5", 3000 rpm):

@@ -1,9 +1,0 @@
-{"source": "Kaggle private notebook simrankalkeri/encoder-aug-qat-20261202, Version 2 (scriptVersionId 376936216), 'Successfully ran in 571.9s'. Transcribed from the saved log; output ZIP not yet downloaded or hash-verified.",
- "parent": "models/encoder-candidates/bert-small-v10-int4qat-20261201 (SHA 3c6fbad5...)",
- "data": {"train_rows": 37730, "base_train": 29880, "augmented_train": 7850, "augmented_val": 972, "augmented_dropped": 132, "paraphrases": 8554, "unsafe_used": 400},
- "selected_epoch": 2, "updates": 2360,
- "new_model": {"fp32": {"validation": [3689, 3939, 1], "test": [3742, 3946, 9], "holdout": [63, 114, 6], "challenge": [63, 140, 0], "aug_val": [848, 972, 9], "user30_clear": [7, 16, 0], "user30_all": [7, 30, 1]},
-               "int8": {"validation": [3694, 3939, 1], "test": [3741, 3946, 9], "holdout": [64, 114, 6], "challenge": [63, 140, 0], "aug_val": [848, 972, 10], "user30_clear": [8, 16, 0], "user30_all": [8, 30, 1]},
-               "int4": {"validation": [3659, 3939, 3], "test": [3742, 3946, 11], "holdout": [64, 114, 6], "challenge": [64, 140, 0], "aug_val": [865, 972, 11], "user30_clear": [9, 16, 1], "user30_all": [11, 30, 2]}},
- "previous_qat_candidate_int4": {"validation": 3663, "test": 3719, "holdout": 64, "challenge": 53, "aug_val": "661/972 (local CPU, packed INT4, same 972 rows rebuilt from the same seed and hash split)", "user30_clear": "9/16", "user30_all": "9/30"},
- "note": "user30 labels are assistant drafts pending user review."}
