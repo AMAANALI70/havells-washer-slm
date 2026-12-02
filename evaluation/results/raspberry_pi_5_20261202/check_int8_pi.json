@@ -1,0 +1,27 @@
+{
+ "host": "havellspi",
+ "machine": "aarch64",
+ "check": {
+  "bert_mini": {
+   "exact_match": "95/130",
+   "pct": 73.1,
+   "unsafe_of_200": 1,
+   "latency_ms_median": 10.8,
+   "latency_ms_p95": 11.2
+  },
+  "student": {
+   "exact_match": "85/130",
+   "pct": 65.4,
+   "unsafe_of_200": 2,
+   "latency_ms_median": 1045.7,
+   "latency_ms_p95": 2563.1
+  },
+  "student_int8": {
+   "exact_match": "87/130",
+   "pct": 66.9,
+   "unsafe_of_200": 2,
+   "latency_ms_median": 517.7,
+   "latency_ms_p95": 1199.9
+  }
+ }
+}

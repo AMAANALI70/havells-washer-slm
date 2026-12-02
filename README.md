@@ -52,6 +52,23 @@ was built in parallel. With verified Qwen paraphrases it reached 94.8% on the sy
 the fresh set with 4 unsafe motor starts, against BERT-mini's 73.1% with 1 unsafe start at 11.3 MB. BERT-mini
 is retained; the BERT-small work remains in the repository history (`git log -- approach3_bert_small_int4`).
 
+### On a Raspberry Pi 5
+
+Both approaches were deployed and run on a Raspberry Pi 5 (4 GB, Raspberry Pi OS 64-bit, CPU only) with the same
+fresh set and the same decision layer. The Pi gives the same answers as a laptop CPU. Latency is per request
+after warm-up; memory is the peak of the whole Python process including the libraries.
+
+| Model on the Pi | Weights | Exact match (130) | Unsafe motor starts (200) | Median latency | p95 latency | Peak memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 · BERT-mini V10.5, INT8+INT16 ONNX | 11.7 MB | **73.1%** (95) | **1** | **10.8 ms** | 11.2 ms | 367 MB |
+| 1 · TinyStories student, fine-tuned + constrained decoding, FP32 | 78.8 MB | 65.4% (85) | 2 | 1,046 ms | 2,563 ms | 577 MB |
+| 1 · same student, dynamic INT8 (all linear layers; embeddings FP32) | 73.1 MB | 66.9% (87) | 2 | 518 ms | 1,200 ms | 596 MB |
+
+The INT8 student is quantized at load with PyTorch dynamic quantization (qnnpack engine, no retraining). It halves
+latency and gives the same command as FP32 on 29 of the 30 hand-written requests, but the file barely shrinks
+because the embedding table (≈ 13M of the 19.7M parameters) stays FP32. Details, per-request outputs and software
+versions: [`evaluation/results/raspberry_pi_5_20261202/`](evaluation/results/raspberry_pi_5_20261202/README.md).
+
 ## Approach 1: distilled TinyStories generator 
 Teacher–student knowledge distillation. A fine-tuned Qwen3-4B teacher runs offline only; a 19.7M-parameter
 causal student writes the command on the device. Details, scripts and results: [`approach1_distilled_student/`](approach1_distilled_student/README.md).

@@ -5,6 +5,8 @@ Both approaches run on a Raspberry Pi 5 (4 GB, Raspberry Pi OS / Debian 13, aarc
 Every model output goes through the same safety gate (`decision_layer/python/v10_gate.py`).
 Nothing was connected to a washer; motor/heater permissions are decisions only.
 
+## First run: BERT-mini and FP32 student
+
 | Model | Format | Fresh set exact (130 gold) | Unsafe (of 200) | Median latency | p95 latency |
 | --- | --- | --- | --- | --- | --- |
 | Approach 2: BERT-mini V10.5 | INT8 + INT16 ONNX (11.7 MB) | 95/130 (73.1%) | 1 | 10.9 ms | 11.6 ms |
@@ -13,14 +15,35 @@ Nothing was connected to a washer; motor/heater permissions are decisions only.
 Both results are identical to the same models on a Windows laptop CPU, so the Pi runs give the same answers.
 Latency is per request (batch 1), after a warm-up, excluding model loading (about 9–11 s for both models).
 The student weights (SHA-256 `a42283630684a0b7369e5fe141f24477afaa3aac5cb925551a8c8bb32e3e1bf9`) are not stored
-in this repository; the student is not quantized in these runs.
+in this repository; the student is not quantized in this run.
 
 The 30 hand-written requests (`evaluation/user_requests_30/requests.txt`, draft labels only, so not scored):
 BERT-mini median 11.5 ms, gate 19 accepted / 8 held / 3 rejected; student median 1,215 ms, 20 accepted / 3 held /
 7 rejected. The two models produce the same command for 9 of 30 requests.
+
+## Quantized student (second run, same day)
+
+The student with PyTorch dynamic INT8 quantization of every `nn.Linear` (8 blocks and the tied LM head; per-tensor
+weight scales, qnnpack engine; embeddings and LayerNorms FP32), applied at load without retraining. All three
+models were run in one session (`check_int8_pi.json`), so latencies are directly comparable.
+
+| Model | Weights in memory | Fresh set exact (130 gold) | Unsafe (of 200) | Median latency | p95 latency | Peak process memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| BERT-mini V10.5 INT8+INT16 | 11.7 MB | 95/130 (73.1%) | 1 | 10.8 ms | 11.2 ms | 367 MB |
+| Student FP32 | 78.8 MB | 85/130 (65.4%) | 2 | 1,046 ms | 2,563 ms | 577 MB |
+| Student dynamic INT8 | 73.1 MB | 87/130 (66.9%) | 2 | 518 ms | 1,200 ms | 596 MB |
+
+30 hand-written requests (`user30_int8_pi.json` / `.txt`): student FP32 median 1,247 ms, INT8 603 ms; INT8 gives
+the same command as FP32 on 29/30 (the exception, "Run a rinse cycle twice, but don't start a full wash", is held
+by the gate either way). The weights barely shrink because the 12.9M-parameter embedding table stays FP32 (and the
+quantized LM head keeps its own INT8 copy). Peak memory is the whole Python process, mostly libraries.
+
+## Files
 
 | File | Contents |
 | --- | --- |
 | `check_pi.json` | Fresh-set summary per model |
 | `user30_pi.json` | Each of the 30 requests: per-model command, gate decision and latency |
 | `user30_pi.txt` | The same, as readable console output |
+| `check_int8_pi.json` | Fresh-set summary, all three models in one session |
+| `user30_int8_pi.json` / `user30_int8_pi.txt` | The 30 requests with all three models |
