@@ -63,6 +63,77 @@ was built in parallel. With verified Qwen paraphrases it reached 94.8% on the sy
 the fresh set with 4 unsafe motor starts, against BERT-mini's 73.1% with 1 unsafe start at 11.3 MB. BERT-mini
 is retained; the BERT-small work remains in the repository history (`git log -- approach3_bert_small_int4`).
 
+## Approach 2: BERT-mini V10.5 + deterministic safety gate (AMAANALI70)
+
+Full snapshot with code, models (ONNX, Git LFS), diagrams, Studio and the feasibility firmware: [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md).
+
+### Architecture
+
+<p align="center">
+  <img src="approach2_bert_mini_v10/docs/diagrams/approach2_architecture.svg" alt="Approach 2 end-to-end architecture: tokenizer, BERT-mini encoder with 39 heads, decoder, then grounding, request checks and the v10 safety gate producing an accepted command or a held/rejected request" width="100%" />
+</p>
+
+<p align="center">
+  <img src="approach2_bert_mini_v10/docs/diagrams/model_pipeline.svg" alt="Inside the BERT-mini V10.5 model: WordPiece tokenizer, embeddings, 4 encoder layers with multi-head self-attention and feed-forward network, 36 softmax and 3 sigmoid heads, decoder with REJECT check and normalise_command" width="100%" />
+</p>
+
+| Component | Specification |
+| --- | --- |
+| Tokenizer | WordPiece, 30,522-piece uncased vocabulary, ≤ 64 tokens |
+| Encoder | BERT-mini: 4 layers, 4 attention heads (d_k 64), hidden 256, feed-forward 1024 (GELU), learned positions |
+| Output heads | `[CLS]` → 36 softmax heads (253 logits, intent includes REJECT) + 3 sigmoid multi-label heads (43 logits) |
+| Decoder | argmax / p ≥ 0.5 → `{"reject": true}` or `normalise_command` → 40-field v10 command |
+| Parameters | 11.18 M (embeddings 7.95 M, encoder 3.16 M, heads 0.08 M) |
+| Decision layer | v10 safety gate: REJECT and STOP first, grounding of numbers / programme / stages, negation → restriction, select-only and "add …" → settings update, questions and either/or held, device profile and ranges; derives motor and heater permission |
+| Ports | Python reference = C++11 (437 golden cases, ESP32-S3 toolchain) = Studio TypeScript (107 cases) |
+
+### Metrics (V10.5, seed 42)
+
+Whole-command exact match.
+
+| Set | FP32 (44.8 MB) | INT8+INT16 (11.7 MB ONNX) |
+| --- | --- | --- |
+| v10 validation (3,939) | 93.07% | 92.76% |
+| v10 test (3,946) | 92.45% | 92.85% |
+| Hand-written real-wording set (170) | 86.47% | 85.88% |
+| Fresh team-written set (130 labelled) | 72.3% | 73.1% |
+| Fresh set: unsafe actuations (200) | 1 | 1 |
+| Hand-written safety audits (28 + 44): unsafe | 0 | 0 |
+
+| Round | What changed | v10 test | Real-wording (170) | Fresh (130) |
+| --- | --- | --- | --- | --- |
+| 3D.9 (v5 model) on v10 | earlier schema, no REJECT | 24.1% | — | — |
+| V10.1 | first v10 training | 93.08% | 70.0% | 54.6% |
+| V10.2 | + everyday-wording augmentation | 93.16% | 82.4% | — |
+| V10.3 | + negation and correction examples | 93.64% | 82.4% | — |
+| V10.4 | + select-only and REJECT fixes | 93.79% | 83.5% | 70.0–72.3% (4 seeds) |
+| **V10.5** | + more REJECT and stop examples | 92.45% | **86.5%** | **70.8–75.4%** (4 seeds); 73.1% at seed 42 |
+
+| Compression (3D.9 study) | Size | Exact match |
+| --- | --- | --- |
+| FP32 | 44.9 MB | 84.33% |
+| FP16 | 22.4 MB | 84.33% |
+| **INT8 + INT16 (chosen)** | **11.3 MB** | **84.43%** |
+| INT8 + INT16 + INT4 embeddings | 7.8 MB | 83.40% |
+| INT4 group-32 | 6.4 MB | 80.47% |
+
+**Seed study:** changing only the random seed moves the test score by about 3 points and the unsafe count by up to 3×. Model choices were therefore made on the seed range, not on one run.
+
+### Feasibility test on a physical ESP32
+
+| Item | Value |
+| --- | --- |
+| Board | ESP32-D0WD-V3 (classic ESP32, 160 MHz, 4 MB flash, no PSRAM) |
+| Model | TinyStories 260K: 5-layer LLaMA-style transformer, ~260 K parameters, 1.06 MB FP32 |
+| Throughput | ~3.8 tokens/s at an 8-token context; 2.083 tokens/s at a 64-token context |
+| Result | Full transformer inference, BPE tokenization, Flash-resident weights and a static KV cache, stable under FreeRTOS |
+
+| Checkpoint parsing and tokenizer init | Generation and throughput |
+| :---: | :---: |
+| ![ESP32 model and tokenizer initialization](approach2_bert_mini_v10/docs/assets/esp32_generation_log_1.png) | ![ESP32 generation output and throughput](approach2_bert_mini_v10/docs/assets/esp32_generation_log_2.png) |
+
+This was a historical feasibility benchmark, not the washer model. The BERT-mini washer model targets the ESP32-S3 N32R16V, and its on-device measurement is still pending.
+
 ## Repository layout
 
 ```text
