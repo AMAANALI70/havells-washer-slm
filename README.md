@@ -25,6 +25,31 @@ setting the model did not produce; it only accepts, suppresses, holds or rejects
 | 1 | **Distilled generator** | TinyStories causal LM (19.7M params) distilled from a fine-tuned Qwen3-4B teacher; writes compact command JSON | [simran-kalkeri](https://github.com/simran-kalkeri) | [`approach1_distilled_student/`](approach1_distilled_student/README.md) |
 | 2 | **BERT-mini + safety gate** | BERT-mini encoder (11.2M params) with 39 structured heads, INT8+INT16 (11.3 MB) | [AMAANALI70](https://github.com/AMAANALI70) | [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md) |
 
+### Best of each approach, side by side
+
+The strongest model from each approach. Fresh-set numbers are on the 200 team-written sentences (130 with gold
+labels) after the decision layer; Raspberry Pi numbers are from the same Pi 5 session (details below).
+
+| | Approach 1 · distillation | Approach 2 · BERT encoder |
+| --- | --- | --- |
+| Best model | TinyStories student, fine-tuned on v10 + verified Qwen paraphrases, constrained decoding | BERT-mini V10.5, INT8+INT16 ONNX |
+| How it learns | Distilled from a fine-tuned Qwen3-4B teacher, then fine-tuned on v10 TRAIN + 8,554 paraphrases | Supervised on v10 TRAIN gold labels + everyday-wording, negation, correction and REJECT examples |
+| How it answers | Writes the command JSON token by token, restricted to valid schema values | One pass; 39 heads fill all fields at once |
+| Parameters | 19.7M | **11.2M** |
+| Weights | 78.8 MB FP32 · 73.1 MB dynamic INT8 | **11.7 MB** |
+| Synthetic v10 test (3,946) | 92.1% (3,635) | **92.9%** (3,664) |
+| Fresh set exact match (130) | 65.4% (85) · INT8: 66.9% (87) | **73.1%** (95) |
+| Fresh set intent | 83.8% | 83.8% |
+| Out-of-scope requests rejected (39) | **34** | 27 |
+| Unsafe motor starts (200) | 2 | **1** |
+| Invalid outputs | 0 (constrained decoding) | 0 (fixed heads) |
+| Pi 5 median latency per request | 1,046 ms FP32 · 518 ms INT8 | **10.8 ms** |
+| Pi 5 peak process memory | 577 MB FP32 · 596 MB INT8 | **367 MB** |
+
+BERT-mini is ahead on whole-command accuracy, safety, size and speed (about 50× faster than the INT8 student on
+the Pi). The distilled student catches more requests the washer cannot do (34 vs 27 of 39 rejections). The
+student's synthetic-test figure is FP32; the INT8 student was scored on the fresh set only.
+
 ### Head-to-head on fresh team-written sentences
 
 200 sentences written by the team and never used for training or tuning; 130 have gold labels and all 200
