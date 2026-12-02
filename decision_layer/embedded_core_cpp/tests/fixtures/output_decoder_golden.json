@@ -1,0 +1,1823 @@
+{
+  "version": 1,
+  "source": "Python output_decoder_reference.decode_output_tensors; PyTorch float32",
+  "heads": [
+    {
+      "name": "intent",
+      "kind": "scalar",
+      "labels": [
+        "CANCEL",
+        "DISABLE_OPTION",
+        "ENABLE_OPTION",
+        "PAUSE",
+        "QUERY_PROGRAM",
+        "QUERY_REMAINING_TIME",
+        "QUERY_STATUS",
+        "RESUME",
+        "SELECT_PROGRAM",
+        "SET_DRY",
+        "SET_RINSE",
+        "SET_SOAK",
+        "SET_SPIN_SPEED",
+        "SET_TEMPERATURE",
+        "SET_WASH_DURATION",
+        "SET_WATER_LEVEL",
+        "START_CYCLE",
+        "STOP"
+      ],
+      "width": 18
+    },
+    {
+      "name": "program_concept",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"COTTON\"",
+        "\"DELICATE\"",
+        "\"DRAIN\"",
+        "\"DRUM_CLEAN\"",
+        "\"DRY\"",
+        "\"GENTLE\"",
+        "\"HEAVY\"",
+        "\"JEANS\"",
+        "\"MIXED\"",
+        "\"NORMAL\"",
+        "\"QUICK\"",
+        "\"RINSE\"",
+        "\"SPIN\"",
+        "\"SYNTHETIC\"",
+        "\"WOOL\""
+      ],
+      "width": 17
+    },
+    {
+      "name": "program_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"INFERRED\"",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 5
+    },
+    {
+      "name": "load_type",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"BABY_CLOTHES\"",
+        "\"COTTON\"",
+        "\"DELICATE\"",
+        "\"JEANS\"",
+        "\"MIXED\"",
+        "\"SYNTHETIC\"",
+        "\"WOOL\""
+      ],
+      "width": 9
+    },
+    {
+      "name": "load_type_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "soil_level",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"HEAVY\"",
+        "\"LIGHT\"",
+        "\"NORMAL\""
+      ],
+      "width": 5
+    },
+    {
+      "name": "soil_level_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"INFERRED\"",
+        "\"UNSPECIFIED\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "stain_type",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"DIRT\"",
+        "\"FOOD\"",
+        "\"OIL\"",
+        "\"SWEAT\""
+      ],
+      "width": 6
+    },
+    {
+      "name": "stain_type_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "temperature",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"COLD\"",
+        "\"WARM\"",
+        "20",
+        "30",
+        "40",
+        "60"
+      ],
+      "width": 8
+    },
+    {
+      "name": "temperature_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "temperature_constraint",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"NOT_COLD\"",
+        "\"NOT_HOT\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "spin_speed",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"HIGH\"",
+        "\"LOW\"",
+        "\"MEDIUM\"",
+        "1000",
+        "1200",
+        "400",
+        "600",
+        "800"
+      ],
+      "width": 10
+    },
+    {
+      "name": "spin_speed_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "spin_speed_constraint",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"NOT_HIGH\"",
+        "\"NOT_LOW\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "water_level",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"AUTO\"",
+        "\"HIGH\"",
+        "\"LOW\"",
+        "\"MEDIUM\""
+      ],
+      "width": 6
+    },
+    {
+      "name": "water_level_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "wash_duration",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "40",
+        "45",
+        "60",
+        "90"
+      ],
+      "width": 11
+    },
+    {
+      "name": "wash_duration_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "soak",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "false",
+        "true"
+      ],
+      "width": 4
+    },
+    {
+      "name": "soak_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "soak_duration",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "10",
+        "15",
+        "20",
+        "30",
+        "45"
+      ],
+      "width": 7
+    },
+    {
+      "name": "rinse_count",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "1",
+        "2",
+        "3"
+      ],
+      "width": 5
+    },
+    {
+      "name": "dry",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "false",
+        "true"
+      ],
+      "width": 4
+    },
+    {
+      "name": "dry_source",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "\"UNSPECIFIED\"",
+        "\"USER\""
+      ],
+      "width": 4
+    },
+    {
+      "name": "dry_duration",
+      "kind": "scalar",
+      "labels": [
+        "<NULL>",
+        "<UNK>",
+        "10",
+        "20",
+        "30",
+        "45",
+        "60"
+      ],
+      "width": 7
+    },
+    {
+      "name": "disabled_options",
+      "kind": "multi",
+      "labels": [
+        "CHILD_LOCK",
+        "DRUM_CLEAN",
+        "EXTRA_RINSE",
+        "PREWASH",
+        "SOAK",
+        "STAIN_REMOVAL",
+        "STEAM"
+      ],
+      "width": 7
+    },
+    {
+      "name": "options",
+      "kind": "multi",
+      "labels": [
+        "CHILD_LOCK",
+        "DRUM_CLEAN",
+        "EXTRA_RINSE",
+        "PREWASH",
+        "SOAK",
+        "STAIN_REMOVAL",
+        "STEAM"
+      ],
+      "width": 7
+    },
+    {
+      "name": "constraint::cleaning_priority",
+      "kind": "constraint",
+      "labels": [
+        "<ABSENT>",
+        "<UNK>",
+        "\"HIGH\""
+      ],
+      "width": 3
+    },
+    {
+      "name": "constraint::fabric_care_priority",
+      "kind": "constraint",
+      "labels": [
+        "<ABSENT>",
+        "<UNK>",
+        "\"HIGH\""
+      ],
+      "width": 3
+    },
+    {
+      "name": "constraint::time_priority",
+      "kind": "constraint",
+      "labels": [
+        "<ABSENT>",
+        "<UNK>",
+        "\"HIGH\""
+      ],
+      "width": 3
+    }
+  ],
+  "cases": [
+    {
+      "name": "all_heads_tie_first",
+      "logits": {
+        "intent": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_concept": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rinse_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disabled_options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::cleaning_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::fabric_care_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::time_priority": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "raw_predictions": {
+          "intent": "CANCEL",
+          "program_concept": null,
+          "program_source": null,
+          "load_type": null,
+          "load_type_source": null,
+          "soil_level": null,
+          "soil_level_source": null,
+          "stain_type": null,
+          "stain_type_source": null,
+          "temperature": null,
+          "temperature_source": null,
+          "temperature_constraint": null,
+          "spin_speed": null,
+          "spin_speed_source": null,
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "water_level_source": null,
+          "wash_duration": null,
+          "wash_duration_source": null,
+          "soak": null,
+          "soak_source": null,
+          "soak_duration": null,
+          "rinse_count": null,
+          "dry": null,
+          "dry_source": null,
+          "dry_duration": null,
+          "disabled_options": [],
+          "options": [
+            "STAIN_REMOVAL"
+          ],
+          "constraints": {}
+        },
+        "per_head_confidences": {
+          "intent": 0.0555555559694767,
+          "program_concept": 0.05882352963089943,
+          "program_source": 0.20000000298023224,
+          "load_type": 0.1111111119389534,
+          "load_type_source": 0.25,
+          "soil_level": 0.20000000298023224,
+          "soil_level_source": 0.25,
+          "stain_type": 0.1666666716337204,
+          "stain_type_source": 0.25,
+          "temperature": 0.125,
+          "temperature_source": 0.25,
+          "temperature_constraint": 0.25,
+          "spin_speed": 0.10000000149011612,
+          "spin_speed_source": 0.25,
+          "spin_speed_constraint": 0.25,
+          "water_level": 0.1666666716337204,
+          "water_level_source": 0.25,
+          "wash_duration": 0.09090909361839294,
+          "wash_duration_source": 0.25,
+          "soak": 0.25,
+          "soak_source": 0.25,
+          "soak_duration": 0.1428571492433548,
+          "rinse_count": 0.20000000298023224,
+          "dry": 0.25,
+          "dry_source": 0.25,
+          "dry_duration": 0.1428571492433548,
+          "constraint::cleaning_priority": 0.3333333432674408,
+          "constraint::fabric_care_priority": 0.3333333432674408,
+          "constraint::time_priority": 0.3333333432674408
+        },
+        "intent_distribution": {
+          "CANCEL": 0.0555555559694767,
+          "DISABLE_OPTION": 0.0555555559694767,
+          "ENABLE_OPTION": 0.0555555559694767,
+          "PAUSE": 0.0555555559694767,
+          "QUERY_PROGRAM": 0.0555555559694767,
+          "QUERY_REMAINING_TIME": 0.0555555559694767,
+          "QUERY_STATUS": 0.0555555559694767,
+          "RESUME": 0.0555555559694767,
+          "SELECT_PROGRAM": 0.0555555559694767,
+          "SET_DRY": 0.0555555559694767,
+          "SET_RINSE": 0.0555555559694767,
+          "SET_SOAK": 0.0555555559694767,
+          "SET_SPIN_SPEED": 0.0555555559694767,
+          "SET_TEMPERATURE": 0.0555555559694767,
+          "SET_WASH_DURATION": 0.0555555559694767,
+          "SET_WATER_LEVEL": 0.0555555559694767,
+          "START_CYCLE": 0.0555555559694767,
+          "STOP": 0.0555555559694767
+        }
+      }
+    },
+    {
+      "name": "all_heads_last_class_and_multilabel_mix",
+      "logits": {
+        "intent": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "program_concept": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "program_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "load_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "load_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "soil_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "soil_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "stain_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "stain_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "temperature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "temperature_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "temperature_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "spin_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "spin_speed_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "spin_speed_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "water_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "water_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "wash_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "wash_duration_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "soak": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "soak_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "soak_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "rinse_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "dry": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "dry_source": [
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "dry_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        "disabled_options": [
+          2.0,
+          -2.0,
+          2.0,
+          -2.0,
+          2.0,
+          -2.0,
+          2.0
+        ],
+        "options": [
+          2.0,
+          -2.0,
+          2.0,
+          -2.0,
+          2.0,
+          -2.0,
+          2.0
+        ],
+        "constraint::cleaning_priority": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "constraint::fabric_care_priority": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "constraint::time_priority": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "expected": {
+        "raw_predictions": {
+          "intent": "STOP",
+          "program_concept": "WOOL",
+          "program_source": "USER",
+          "load_type": "WOOL",
+          "load_type_source": "USER",
+          "soil_level": "NORMAL",
+          "soil_level_source": "UNSPECIFIED",
+          "stain_type": "SWEAT",
+          "stain_type_source": "USER",
+          "temperature": 60,
+          "temperature_source": "USER",
+          "temperature_constraint": "NOT_HOT",
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "spin_speed_constraint": "NOT_LOW",
+          "water_level": "MEDIUM",
+          "water_level_source": "USER",
+          "wash_duration": 90,
+          "wash_duration_source": "USER",
+          "soak": true,
+          "soak_source": "USER",
+          "soak_duration": 45,
+          "rinse_count": 3,
+          "dry": true,
+          "dry_source": "USER",
+          "dry_duration": 60,
+          "disabled_options": [
+            "CHILD_LOCK",
+            "EXTRA_RINSE",
+            "SOAK",
+            "STEAM"
+          ],
+          "options": [
+            "CHILD_LOCK",
+            "EXTRA_RINSE",
+            "SOAK",
+            "STEAM"
+          ],
+          "constraints": {
+            "cleaning_priority": "HIGH",
+            "fabric_care_priority": "HIGH",
+            "time_priority": "HIGH"
+          }
+        },
+        "per_head_confidences": {
+          "intent": 0.5416004061698914,
+          "program_concept": 0.5566091537475586,
+          "program_source": 0.833925187587738,
+          "load_type": 0.7151559591293335,
+          "load_type_source": 0.8700485825538635,
+          "soil_level": 0.833925187587738,
+          "soil_level_source": 0.8700485825538635,
+          "stain_type": 0.8006819486618042,
+          "stain_type_source": 0.8700485825538635,
+          "temperature": 0.7415594458580017,
+          "temperature_source": 0.8700485825538635,
+          "temperature_constraint": 0.8700485825538635,
+          "spin_speed": 0.6905679702758789,
+          "spin_speed_source": 0.8700485825538635,
+          "spin_speed_constraint": 0.8700485825538635,
+          "water_level": 0.8006819486618042,
+          "water_level_source": 0.8700485825538635,
+          "wash_duration": 0.6676144003868103,
+          "wash_duration_source": 0.8700485825538635,
+          "soak": 0.8700485825538635,
+          "soak_source": 0.8700485825538635,
+          "soak_duration": 0.7699875235557556,
+          "rinse_count": 0.833925187587738,
+          "dry": 0.8700485825538635,
+          "dry_source": 0.8700485825538635,
+          "dry_duration": 0.7699875235557556,
+          "constraint::cleaning_priority": 0.9094430208206177,
+          "constraint::fabric_care_priority": 0.9094430208206177,
+          "constraint::time_priority": 0.9094430208206177
+        },
+        "intent_distribution": {
+          "CANCEL": 0.026964696124196053,
+          "DISABLE_OPTION": 0.026964696124196053,
+          "ENABLE_OPTION": 0.026964696124196053,
+          "PAUSE": 0.026964696124196053,
+          "QUERY_PROGRAM": 0.026964696124196053,
+          "QUERY_REMAINING_TIME": 0.026964696124196053,
+          "QUERY_STATUS": 0.026964696124196053,
+          "RESUME": 0.026964696124196053,
+          "SELECT_PROGRAM": 0.026964696124196053,
+          "SET_DRY": 0.026964696124196053,
+          "SET_RINSE": 0.026964696124196053,
+          "SET_SOAK": 0.026964696124196053,
+          "SET_SPIN_SPEED": 0.026964696124196053,
+          "SET_TEMPERATURE": 0.026964696124196053,
+          "SET_WASH_DURATION": 0.026964696124196053,
+          "SET_WATER_LEVEL": 0.026964696124196053,
+          "START_CYCLE": 0.026964696124196053,
+          "STOP": 0.5416004061698914
+        }
+      }
+    },
+    {
+      "name": "close_competition_and_unknown",
+      "logits": {
+        "intent": [
+          0.0,
+          1.0,
+          1.00001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_concept": [
+          0.0,
+          2.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rinse_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disabled_options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "options": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::cleaning_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::fabric_care_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::time_priority": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "expected": {
+        "raw_predictions": {
+          "intent": "ENABLE_OPTION",
+          "program_concept": "<UNK>",
+          "program_source": null,
+          "load_type": null,
+          "load_type_source": null,
+          "soil_level": null,
+          "soil_level_source": null,
+          "stain_type": null,
+          "stain_type_source": null,
+          "temperature": null,
+          "temperature_source": null,
+          "temperature_constraint": null,
+          "spin_speed": null,
+          "spin_speed_source": null,
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "water_level_source": null,
+          "wash_duration": null,
+          "wash_duration_source": null,
+          "soak": null,
+          "soak_source": null,
+          "soak_duration": null,
+          "rinse_count": null,
+          "dry": null,
+          "dry_source": null,
+          "dry_duration": null,
+          "disabled_options": [],
+          "options": [
+            "STAIN_REMOVAL"
+          ],
+          "constraints": {
+            "time_priority": "HIGH"
+          }
+        },
+        "per_head_confidences": {
+          "intent": 0.12680694460868835,
+          "program_concept": 0.31591933965682983,
+          "program_source": 0.20000000298023224,
+          "load_type": 0.1111111119389534,
+          "load_type_source": 0.25,
+          "soil_level": 0.20000000298023224,
+          "soil_level_source": 0.25,
+          "stain_type": 0.1666666716337204,
+          "stain_type_source": 0.25,
+          "temperature": 0.125,
+          "temperature_source": 0.25,
+          "temperature_constraint": 0.25,
+          "spin_speed": 0.10000000149011612,
+          "spin_speed_source": 0.25,
+          "spin_speed_constraint": 0.25,
+          "water_level": 0.1666666716337204,
+          "water_level_source": 0.25,
+          "wash_duration": 0.09090909361839294,
+          "wash_duration_source": 0.25,
+          "soak": 0.25,
+          "soak_source": 0.25,
+          "soak_duration": 0.1428571492433548,
+          "rinse_count": 0.20000000298023224,
+          "dry": 0.25,
+          "dry_source": 0.25,
+          "dry_duration": 0.1428571492433548,
+          "constraint::cleaning_priority": 0.3333333432674408,
+          "constraint::fabric_care_priority": 0.3333333432674408,
+          "constraint::time_priority": 0.5761168599128723
+        },
+        "intent_distribution": {
+          "CANCEL": 0.04664919897913933,
+          "DISABLE_OPTION": 0.12680567800998688,
+          "ENABLE_OPTION": 0.12680694460868835,
+          "PAUSE": 0.04664919897913933,
+          "QUERY_PROGRAM": 0.04664919897913933,
+          "QUERY_REMAINING_TIME": 0.04664919897913933,
+          "QUERY_STATUS": 0.04664919897913933,
+          "RESUME": 0.04664919897913933,
+          "SELECT_PROGRAM": 0.04664919897913933,
+          "SET_DRY": 0.04664919897913933,
+          "SET_RINSE": 0.04664919897913933,
+          "SET_SOAK": 0.04664919897913933,
+          "SET_SPIN_SPEED": 0.04664919897913933,
+          "SET_TEMPERATURE": 0.04664919897913933,
+          "SET_WASH_DURATION": 0.04664919897913933,
+          "SET_WATER_LEVEL": 0.04664919897913933,
+          "START_CYCLE": 0.04664919897913933,
+          "STOP": 0.04664919897913933
+        }
+      }
+    },
+    {
+      "name": "threshold_boundaries",
+      "logits": {
+        "intent": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_concept": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "program_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "load_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soil_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stain_type_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "temperature_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spin_speed_constraint": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "water_level_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash_duration_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "soak_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rinse_count": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_source": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dry_duration": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "disabled_options": [
+          1.3862943611198908,
+          1.3862943611198908,
+          1.3862943611198908,
+          1.3862943611198908,
+          1.3862943611198908,
+          1.3862943611198908,
+          1.3862943611198908
+        ],
+        "options": [
+          0.8472978603872034,
+          1.0986122886681098,
+          0.6190392084062236,
+          0.4054651081081642,
+          0.8472978603872034,
+          -0.4054651081081643,
+          0.4054651081081642
+        ],
+        "constraint::cleaning_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::fabric_care_priority": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "constraint::time_priority": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "expected": {
+        "raw_predictions": {
+          "intent": "CANCEL",
+          "program_concept": null,
+          "program_source": null,
+          "load_type": null,
+          "load_type_source": null,
+          "soil_level": null,
+          "soil_level_source": null,
+          "stain_type": null,
+          "stain_type_source": null,
+          "temperature": null,
+          "temperature_source": null,
+          "temperature_constraint": null,
+          "spin_speed": null,
+          "spin_speed_source": null,
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "water_level_source": null,
+          "wash_duration": null,
+          "wash_duration_source": null,
+          "soak": null,
+          "soak_source": null,
+          "soak_duration": null,
+          "rinse_count": null,
+          "dry": null,
+          "dry_source": null,
+          "dry_duration": null,
+          "disabled_options": [
+            "CHILD_LOCK",
+            "DRUM_CLEAN",
+            "EXTRA_RINSE",
+            "PREWASH",
+            "SOAK",
+            "STAIN_REMOVAL",
+            "STEAM"
+          ],
+          "options": [
+            "DRUM_CLEAN",
+            "EXTRA_RINSE",
+            "STAIN_REMOVAL"
+          ],
+          "constraints": {}
+        },
+        "per_head_confidences": {
+          "intent": 0.0555555559694767,
+          "program_concept": 0.05882352963089943,
+          "program_source": 0.20000000298023224,
+          "load_type": 0.1111111119389534,
+          "load_type_source": 0.25,
+          "soil_level": 0.20000000298023224,
+          "soil_level_source": 0.25,
+          "stain_type": 0.1666666716337204,
+          "stain_type_source": 0.25,
+          "temperature": 0.125,
+          "temperature_source": 0.25,
+          "temperature_constraint": 0.25,
+          "spin_speed": 0.10000000149011612,
+          "spin_speed_source": 0.25,
+          "spin_speed_constraint": 0.25,
+          "water_level": 0.1666666716337204,
+          "water_level_source": 0.25,
+          "wash_duration": 0.09090909361839294,
+          "wash_duration_source": 0.25,
+          "soak": 0.25,
+          "soak_source": 0.25,
+          "soak_duration": 0.1428571492433548,
+          "rinse_count": 0.20000000298023224,
+          "dry": 0.25,
+          "dry_source": 0.25,
+          "dry_duration": 0.1428571492433548,
+          "constraint::cleaning_priority": 0.3333333432674408,
+          "constraint::fabric_care_priority": 0.3333333432674408,
+          "constraint::time_priority": 0.3333333432674408
+        },
+        "intent_distribution": {
+          "CANCEL": 0.0555555559694767,
+          "DISABLE_OPTION": 0.0555555559694767,
+          "ENABLE_OPTION": 0.0555555559694767,
+          "PAUSE": 0.0555555559694767,
+          "QUERY_PROGRAM": 0.0555555559694767,
+          "QUERY_REMAINING_TIME": 0.0555555559694767,
+          "QUERY_STATUS": 0.0555555559694767,
+          "RESUME": 0.0555555559694767,
+          "SELECT_PROGRAM": 0.0555555559694767,
+          "SET_DRY": 0.0555555559694767,
+          "SET_RINSE": 0.0555555559694767,
+          "SET_SOAK": 0.0555555559694767,
+          "SET_SPIN_SPEED": 0.0555555559694767,
+          "SET_TEMPERATURE": 0.0555555559694767,
+          "SET_WASH_DURATION": 0.0555555559694767,
+          "SET_WATER_LEVEL": 0.0555555559694767,
+          "START_CYCLE": 0.0555555559694767,
+          "STOP": 0.0555555559694767
+        }
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "name": "missing_head",
+      "fault": "missing",
+      "head": "intent"
+    },
+    {
+      "name": "wrong_width",
+      "fault": "width",
+      "head": "intent"
+    },
+    {
+      "name": "non_finite",
+      "fault": "nonfinite",
+      "head": "intent"
+    }
+  ]
+}

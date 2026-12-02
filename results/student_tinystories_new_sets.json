@@ -1,0 +1,35 @@
+{
+ "student_sha256": "50be47755916e4d92616a74f84dabbcb26445cd7c47577106a25221d7b0e5d0b",
+ "sets": {
+  "user30_all": {
+   "correct": 8,
+   "cases": 30,
+   "invalid": 3,
+   "generation_limit": 0
+  },
+  "user30_clear": {
+   "correct": 6,
+   "cases": 16,
+   "invalid": 1,
+   "generation_limit": 0
+  },
+  "challenge": {
+   "correct": 65,
+   "cases": 140,
+   "invalid": 5,
+   "generation_limit": 0
+  },
+  "holdout": {
+   "correct": 52,
+   "cases": 114,
+   "invalid": 9,
+   "generation_limit": 0
+  },
+  "aug_val": {
+   "correct": 604,
+   "cases": 972,
+   "invalid": 61,
+   "generation_limit": 0
+  }
+ }
+}

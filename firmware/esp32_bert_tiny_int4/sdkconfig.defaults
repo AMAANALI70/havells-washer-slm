@@ -1,0 +1,18 @@
+# Default target: DOIT ESP32-WROOM-32 / ESP32-D0WD-V3 from doc/context.md.
+# Build with idf.py set-target esp32, then idf.py build.
+# Earlier 2 MB firmware configuration limited the physical 4 MB flash chip.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+
+# Embed the packed model and tokenizer in one factory app partition.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Match the previously measured 160 MHz board configuration.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ=160
+
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_LIBC_NEWLIB_NANO_FORMAT=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

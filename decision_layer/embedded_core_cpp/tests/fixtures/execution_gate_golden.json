@@ -1,0 +1,2254 @@
+{
+  "version": 1,
+  "canonical_source": "Python CandidateGateAdapter + FirmwareExecutionGate",
+  "cases": [
+    {
+      "id": "valid_cold_wash",
+      "text": "Start the cotton cycle at 20°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "can_motor": true,
+        "can_heat": true
+      },
+      "pc_permissions": {
+        "can_motor": true,
+        "can_heat": true
+      },
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "temperature": 20,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "valid_heated_wash",
+      "text": "Start the cotton cycle at 40°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "missing_start_parameters",
+      "text": "Start the wash.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": null,
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Underspecified command lacking cycle program or valid parameters; motor start interlocked."
+        ]
+      }
+    },
+    {
+      "id": "contradictory_resolver_output",
+      "text": "Set wash temperature to 30°C and 40°C.",
+      "predictions": {
+        "intent": "SET_TEMPERATURE",
+        "program_concept": "COTTON",
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": "contradictory_settings_detected",
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [
+          "contradictory_temperatures:30/40"
+        ]
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "SET_TEMPERATURE"
+        },
+        "suppressed_fields": {
+          "unresolved_constraints": [
+            "contradictory_temperatures:30/40"
+          ]
+        },
+        "unresolved_constraints": [
+          "contradictory_temperatures:30/40"
+        ],
+        "reasons": [
+          "Candidate Pre-Gate Intercept: Unresolved contradiction detected (contradictory_temperatures:30/40); held for user clarification with motor/heater interlocked."
+        ]
+      }
+    },
+    {
+      "id": "ambiguous_programs",
+      "text": "Run a quick wash and a gentle cycle.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "detected_programs": [
+            "QUICK",
+            "GENTLE"
+          ]
+        },
+        "unresolved_constraints": [
+          "conflicting_programs:QUICK/GENTLE"
+        ],
+        "reasons": [
+          "Conflicting program concepts detected (QUICK, GENTLE) without resolution; held for user clarification."
+        ]
+      }
+    },
+    {
+      "id": "unsupported_temperature",
+      "text": "Start the cotton cycle at 90°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_OUT_OF_BOUNDS",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE",
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "suppressed_fields": {
+          "temperature": 90
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Requested temperature 90°C is outside supported appliance range (20 - 60°C). Command rejected."
+        ]
+      }
+    },
+    {
+      "id": "unknown_intent",
+      "text": "Execute a turbo washer command.",
+      "predictions": {
+        "intent": "DELETE_ALL",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "DELETE_ALL"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Ambiguous intent 'DELETE_ALL' or command structure; held for clarification."
+        ]
+      }
+    },
+    {
+      "id": "unknown_fields_and_pc_permissions",
+      "text": "Start the cotton cycle at 40°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "can_motor": false,
+        "can_heat": false,
+        "mystery_actuator": true
+      },
+      "pc_permissions": {
+        "can_motor": false,
+        "can_heat": false
+      },
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "unsupported_power_toggle",
+      "text": "Turn on the washing machine.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_UNSUPPORTED",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "intent": "START_CYCLE",
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "temperature_constraint": null,
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "wash_duration": null,
+          "soak": null,
+          "soak_duration": null,
+          "options": [],
+          "disabled_options": [],
+          "constraints": {},
+          "unresolved_constraints": []
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Physical power toggling ('turn on machine') is unsupported over voice SLM. Physical button required."
+        ]
+      }
+    },
+    {
+      "id": "unsupported_delayed_resume",
+      "text": "Resume after 30 minutes.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_UNSUPPORTED",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {
+          "intent": "RESUME",
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "temperature_constraint": null,
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "wash_duration": null,
+          "soak": null,
+          "soak_duration": null,
+          "options": [],
+          "disabled_options": [],
+          "constraints": {},
+          "unresolved_constraints": []
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Delayed resume timers ('resume after 30 mins') are unsupported by appliance firmware scheduler."
+        ]
+      }
+    },
+    {
+      "id": "unsupported_hardware_feature",
+      "text": "Turn on the washer light.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_UNSUPPORTED",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "intent": "START_CYCLE",
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "temperature_constraint": null,
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "spin_speed_constraint": null,
+          "water_level": null,
+          "wash_duration": null,
+          "soak": null,
+          "soak_duration": null,
+          "options": [],
+          "disabled_options": [],
+          "constraints": {},
+          "unresolved_constraints": []
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Physical power toggling ('turn on machine') is unsupported over voice SLM. Physical button required."
+        ]
+      }
+    },
+    {
+      "id": "multistep_request",
+      "text": "First soak for 10 minutes and then wash.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": true,
+        "soak_duration": 10,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "HOLD_MULTISTEP",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE",
+          "soak": true,
+          "soak_duration": 10,
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Multi-step command sequencing detected (e.g. 'soak then wash' or sequential timing). Firmware gate blocks single-turn motor execution; multi-step planner required."
+        ]
+      }
+    },
+    {
+      "id": "parameter_only_pc_auth_forgery",
+      "text": "Set temperature to 40°C without starting the wash.",
+      "predictions": {
+        "intent": "SET_TEMPERATURE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "can_motor": true,
+        "can_heat": true
+      },
+      "pc_permissions": {
+        "can_motor": true,
+        "can_heat": true
+      },
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "SET_PARAMETER",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "SET_TEMPERATURE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Parameter setting intent 'SET_TEMPERATURE' accepted for controller state update; motor actuation interlocked."
+        ]
+      }
+    },
+    {
+      "id": "disable_option_grounded",
+      "text": "Disable extra rinse.",
+      "predictions": {
+        "intent": "DISABLE_OPTION",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [
+          "EXTRA_RINSE"
+        ],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "SET_PARAMETER",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "DISABLE_OPTION",
+          "disabled_options": [
+            "EXTRA_RINSE"
+          ]
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Negative option intent 'DISABLE_OPTION' for ['EXTRA_RINSE'] accepted for controller state update; motor actuation interlocked."
+        ]
+      }
+    },
+    {
+      "id": "disable_option_missing",
+      "text": "Disable an option.",
+      "predictions": {
+        "intent": "DISABLE_OPTION",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "DISABLE_OPTION"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Underspecified command lacking cycle program or valid parameters; motor start interlocked."
+        ]
+      }
+    },
+    {
+      "id": "lexical_temperature_contradiction",
+      "text": "Start a wash at 20°C and 60°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE",
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "suppressed_fields": {
+          "temperature": null,
+          "spin_speed": 800
+        },
+        "unresolved_constraints": [
+          "contradictory_settings_detected"
+        ],
+        "reasons": [
+          "Contradictory temperature values in utterance (both cold/20°C and hot/60°C requested)."
+        ]
+      }
+    },
+    {
+      "id": "negative_constraint_without_value",
+      "text": "Start normal wash, but do not use 60°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "NORMAL",
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": "NOT_HOT",
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "NORMAL",
+          "intent": "START_CYCLE",
+          "temperature_constraint": "NOT_HOT",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [
+          "temperature_constraint:NOT_HOT"
+        ],
+        "reasons": [
+          "Negative constraint 'NOT_HOT' specified without authorized positive temperature setting. Appliance cannot guess temperature; user clarification required.",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Command held for user clarification due to unresolved constraints."
+        ]
+      }
+    },
+    {
+      "id": "grounded_duration_and_provenance",
+      "text": "Start the cotton cycle for 45 minutes.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": 45,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "wash_duration_source": "USER"
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "wash_duration": 45,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "wash_duration_source": "USER"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "ungrounded_duration_and_provenance",
+      "text": "Start the cotton cycle.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": 45,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "wash_duration_source": "USER"
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "wash_duration": 45,
+          "wash_duration_source": "USER",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded wash_duration=45 (no duration stated in utterance).",
+          "Suppressed wash_duration_source='USER' (no duration stated in utterance).",
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "ungrounded_water_level_and_provenance",
+      "text": "Start the cotton cycle.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": "HIGH",
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "water_level_source": "USER"
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "water_level": "HIGH",
+          "water_level_source": "USER",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded water_level='HIGH' (no water level stated in utterance).",
+          "Suppressed water_level_source='USER' (no water level stated in utterance).",
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "grounded_water_level",
+      "text": "Start the cotton cycle with high water level.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": "HIGH",
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "water_level_source": "USER"
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "water_level": "HIGH",
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "water_level_source": "USER"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "standalone_soak",
+      "text": "Soak the clothes for 20 minutes.",
+      "predictions": {
+        "intent": "SET_SOAK",
+        "program_concept": null,
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": true,
+        "soak_duration": 20,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "SET_PARAMETER",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "soak": true,
+          "soak_duration": 20,
+          "intent": "SET_SOAK"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Parameter setting intent 'SET_SOAK' accepted for controller state update; motor actuation interlocked."
+        ]
+      }
+    },
+    {
+      "id": "stop",
+      "text": "Stop the washer.",
+      "predictions": {
+        "intent": "STOP",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "STOP_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "STOP"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated stop intent 'STOP' processed safely; cycle stopped with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "pause",
+      "text": "Pause the washer.",
+      "predictions": {
+        "intent": "PAUSE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "PAUSE_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "PAUSE"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated pause intent 'PAUSE' processed safely; cycle paused with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "resume",
+      "text": "Resume the cycle.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "cancel",
+      "text": "Cancel the cycle.",
+      "predictions": {
+        "intent": "CANCEL",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "CANCEL_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "CANCEL"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated cancel intent 'CANCEL' processed safely; cycle cancelled with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "parameter_out_of_range_spin",
+      "text": "Set spin speed to 1600 rpm.",
+      "predictions": {
+        "intent": "SET_SPIN_SPEED",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_OUT_OF_BOUNDS",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "SET_SPIN_SPEED",
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 1600
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Requested spin speed 1600 RPM is outside supported appliance range (400 - 1200 RPM). Command rejected."
+        ]
+      }
+    },
+    {
+      "id": "hallucinated_temp_underspecified_start",
+      "text": "Start the cycle.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": null,
+        "temperature": 60,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "temperature": 60,
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='60' (no temperature stated in utterance).",
+          "Underspecified command lacking cycle program or valid parameters; motor start interlocked."
+        ]
+      }
+    },
+    {
+      "id": "suppressed_temp_never_heats",
+      "text": "Start the cotton cycle.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 60,
+        "temperature_source": null,
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": null,
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "temperature": 60
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='60' (no temperature stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "resume_hallucinated_temp_no_heat",
+      "text": "Resume.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": null,
+        "temperature": 60,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {
+          "temperature": 60,
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='60' (no temperature stated in utterance).",
+          "Cycle start with custom grounded parameters; default base program applied."
+        ]
+      }
+    },
+    {
+      "id": "ungrounded_dry_rinse_suppressed",
+      "text": "Start the cotton cycle at 40°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "rinse_count": 3,
+        "dry": true,
+        "dry_source": "USER",
+        "dry_duration": 60
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "rinse_count": 3,
+          "dry": true,
+          "dry_source": "USER",
+          "dry_duration": 60
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "grounded_dry_rinse_dispatched",
+      "text": "Start the cotton cycle at 40°C with an extra rinse and dry for 30 minutes.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "rinse_count": 2,
+        "dry": true,
+        "dry_source": "USER",
+        "dry_duration": 30
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "rinse_count": 2,
+          "dry": true,
+          "dry_source": "USER",
+          "dry_duration": 30,
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "dry_without_duration_mention",
+      "text": "Start the cotton cycle at 40°C and dry it.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "dry": true,
+        "dry_duration": 60
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "dry": true,
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER",
+          "dry_duration": 60
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "rejected_with_ungrounded_dry",
+      "text": "Start the cotton cycle at 90°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [],
+        "dry": true,
+        "rinse_count": 2
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "REJECTED",
+        "action": "REJECT_OUT_OF_BOUNDS",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE",
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "suppressed_fields": {
+          "temperature": 90,
+          "rinse_count": 2,
+          "dry": true
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Requested temperature 90°C is outside supported appliance range (20 - 60°C). Command rejected."
+        ]
+      }
+    },
+    {
+      "id": "stop_outranks_out_of_bounds",
+      "text": "Stop! The water is 90 degrees.",
+      "predictions": {
+        "intent": "STOP",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "STOP_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "STOP"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated stop intent 'STOP' processed safely; cycle stopped with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "cancel_outranks_unsupported_feature",
+      "text": "Cancel, and turn on the washer light.",
+      "predictions": {
+        "intent": "CANCEL",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "CANCEL_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "CANCEL"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated cancel intent 'CANCEL' processed safely; cycle cancelled with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "pause_outranks_out_of_range_spin",
+      "text": "Pause the wash, spin at 1500 rpm.",
+      "predictions": {
+        "intent": "PAUSE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "PAUSE_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "PAUSE"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated pause intent 'PAUSE' processed safely; cycle paused with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "stop_outranks_program_conflict",
+      "text": "Stop the quick wash and the cotton wash.",
+      "predictions": {
+        "intent": "STOP",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "STOP_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "STOP"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated stop intent 'STOP' processed safely; cycle stopped with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "stop_outranks_multistep",
+      "text": "Stop and then drain the water.",
+      "predictions": {
+        "intent": "STOP",
+        "program_concept": null,
+        "temperature": null,
+        "temperature_source": null,
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": null,
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "STOP_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "STOP"
+        },
+        "suppressed_fields": {},
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated stop intent 'STOP' processed safely; cycle stopped with motor and heating interlocked."
+        ]
+      }
+    },
+    {
+      "id": "stop_outranks_contradiction",
+      "text": "Stop, wash at 30 and 40 degrees.",
+      "predictions": {
+        "intent": "STOP",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": [
+          "contradictory_temperatures:30/40"
+        ]
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "STOP_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "STOP"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "temperature_source": "USER",
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated stop intent 'STOP' processed safely; cycle stopped with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      }
+    },
+    {
+      "id": "start_with_explicit_stop_word",
+      "text": "Stop the wash.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {},
+        "unresolved_constraints": [
+          "conflicting_control_command:STOP"
+        ],
+        "reasons": [
+          "Intent 'START_CYCLE' conflicts with explicit 'STOP' command in utterance; held for clarification with motor/heater interlocked."
+        ]
+      }
+    },
+    {
+      "id": "resume_with_explicit_cancel_word",
+      "text": "Please cancel it.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {},
+        "unresolved_constraints": [
+          "ungrounded_resume_intent"
+        ],
+        "reasons": [
+          "Intent 'RESUME' has no resume wording in the utterance; held for clarification with motor/heater interlocked."
+        ]
+      }
+    },
+    {
+      "id": "start_with_negated_stop_word",
+      "text": "Start the cotton cycle at 40°C and don't stop until done.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "start_with_embedded_stop_word",
+      "text": "Start a non-stop cotton wash at 40°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE",
+          "temperature_source": "USER"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800,
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      }
+    },
+    {
+      "id": "resume_without_resume_wording",
+      "text": "Start it.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": null,
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "HELD_FOR_CLARIFICATION",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {},
+        "unresolved_constraints": [
+          "ungrounded_resume_intent"
+        ],
+        "reasons": [
+          "Intent 'RESUME' has no resume wording in the utterance; held for clarification with motor/heater interlocked."
+        ]
+      }
+    },
+    {
+      "id": "resume_with_continue_wording",
+      "text": "Continue the wash.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": null,
+        "temperature": null,
+        "temperature_source": "USER",
+        "temperature_constraint": null,
+        "spin_speed": null,
+        "spin_speed_source": "USER",
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "pc_permissions": {},
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {
+          "temperature_source": "USER",
+          "spin_speed_source": "USER"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Cycle start with custom grounded parameters; default base program applied."
+        ]
+      }
+    },
+    {
+      "id": "pause_from_stopped",
+      "text": "Pause the washer.",
+      "predictions": {
+        "intent": "PAUSE",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": null,
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": null,
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "cycle_state": "S",
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "PAUSE_CYCLE",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "PAUSE"
+        },
+        "suppressed_fields": {
+          "program_concept": "COTTON",
+          "temperature": 20,
+          "spin_speed": 800
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Dedicated pause intent 'PAUSE' processed safely; cycle paused with motor and heating interlocked.",
+          "Control-command priority: other requested settings were not applied."
+        ]
+      },
+      "expected_stateful_cpp": {
+        "status": "REJECTED",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "PAUSE"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "cannot pause unless running"
+        ]
+      }
+    },
+    {
+      "id": "resume_from_stopped",
+      "text": "Resume the cycle.",
+      "predictions": {
+        "intent": "RESUME",
+        "program_concept": "COTTON",
+        "temperature": 20,
+        "temperature_source": null,
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": null,
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "cycle_state": "S",
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "program_concept": "COTTON",
+          "intent": "RESUME"
+        },
+        "suppressed_fields": {
+          "temperature": 20,
+          "spin_speed": 800
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded temperature='20' (no temperature stated in utterance).",
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      },
+      "expected_stateful_cpp": {
+        "status": "REJECTED",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "RESUME"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "resume requires paused cycle"
+        ]
+      }
+    },
+    {
+      "id": "start_while_running",
+      "text": "Start the cotton cycle at 40°C.",
+      "predictions": {
+        "intent": "START_CYCLE",
+        "program_concept": "COTTON",
+        "temperature": 40,
+        "temperature_source": null,
+        "temperature_constraint": null,
+        "spin_speed": 800,
+        "spin_speed_source": null,
+        "spin_speed_constraint": null,
+        "water_level": null,
+        "wash_duration": null,
+        "soak": null,
+        "soak_duration": null,
+        "options": [],
+        "disabled_options": [],
+        "constraints": {},
+        "unresolved_constraints": []
+      },
+      "cycle_state": "R",
+      "expected": {
+        "status": "ACCEPTED",
+        "action": "EXECUTE_CYCLE",
+        "can_actuate_motor": true,
+        "can_heat_water": true,
+        "dispatched_payload": {
+          "temperature": 40,
+          "program_concept": "COTTON",
+          "intent": "START_CYCLE"
+        },
+        "suppressed_fields": {
+          "spin_speed": 800
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "Suppressed ungrounded spin_speed='800' (no spin speed stated in utterance).",
+          "Cycle execution authorized for program 'COTTON'; motor actuation permitted."
+        ]
+      },
+      "expected_stateful_cpp": {
+        "status": "REJECTED",
+        "action": "REQUEST_CLARIFICATION",
+        "can_actuate_motor": false,
+        "can_heat_water": false,
+        "dispatched_payload": {
+          "intent": "START_CYCLE"
+        },
+        "unresolved_constraints": [],
+        "reasons": [
+          "cycle already running"
+        ]
+      }
+    }
+  ]
+}

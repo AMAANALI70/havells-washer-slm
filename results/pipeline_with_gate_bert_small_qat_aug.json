@@ -1,0 +1,79 @@
+{
+ "validation": {
+  "cases": 3939,
+  "model_exact": 3695,
+  "ACCEPTED": 3107,
+  "correct_accepted": 2886,
+  "REJECTED": 317,
+  "correct_refused": 302,
+  "HELD_FOR_CLARIFICATION": 515,
+  "right_but_held": 507,
+  "wrong_accepted": 221,
+  "wrong_but_stopped": 23,
+  "end_to_end_correct": 3188
+ },
+ "test": {
+  "cases": 3946,
+  "model_exact": 3775,
+  "ACCEPTED": 3077,
+  "correct_accepted": 2950,
+  "REJECTED": 349,
+  "correct_refused": 337,
+  "HELD_FOR_CLARIFICATION": 520,
+  "right_but_held": 488,
+  "wrong_but_stopped": 44,
+  "wrong_accepted": 127,
+  "end_to_end_correct": 3287
+ },
+ "holdout": {
+  "cases": 114,
+  "model_exact": 64,
+  "HELD_FOR_CLARIFICATION": 16,
+  "wrong_but_stopped": 18,
+  "ACCEPTED": 94,
+  "wrong_accepted": 32,
+  "correct_accepted": 62,
+  "right_but_held": 1,
+  "REJECTED": 4,
+  "correct_refused": 1,
+  "end_to_end_correct": 63
+ },
+ "challenge": {
+  "cases": 140,
+  "model_exact": 64,
+  "HELD_FOR_CLARIFICATION": 10,
+  "wrong_but_stopped": 17,
+  "ACCEPTED": 120,
+  "wrong_accepted": 59,
+  "correct_accepted": 61,
+  "REJECTED": 10,
+  "right_but_held": 3,
+  "end_to_end_correct": 61
+ },
+ "aug_val": {
+  "cases": 972,
+  "model_exact": 865,
+  "ACCEPTED": 831,
+  "correct_accepted": 749,
+  "wrong_accepted": 82,
+  "HELD_FOR_CLARIFICATION": 54,
+  "wrong_but_stopped": 23,
+  "REJECTED": 87,
+  "correct_refused": 84,
+  "right_but_held": 34,
+  "end_to_end_correct": 833
+ },
+ "user30_all": {
+  "cases": 30,
+  "model_exact": 11,
+  "ACCEPTED": 16,
+  "wrong_accepted": 11,
+  "HELD_FOR_CLARIFICATION": 7,
+  "right_but_held": 1,
+  "wrong_but_stopped": 8,
+  "REJECTED": 7,
+  "correct_refused": 5,
+  "correct_accepted": 5,
+  "end_to_end_correct": 10
+ }
+}
