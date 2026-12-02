@@ -46,12 +46,12 @@ match: all 40 fields, or the rejection, must be right.
 | Approach / model | Weights | Exact match (130) | Intent | Rejections caught | Unsafe motor starts (200) |
 | --- | --- | --- | --- | --- | --- |
 | 2 · BERT-mini V10.5, INT8+INT16 | 11.3 MB | **73.1%** (95) | 83.8% | 27/39 | **1** |
-| 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 8 |
-| 1 · TinyStories student, fine-tuned on paraphrases (FP32) | 78.8 MB FP32 | 65.4% (85) | — | — | not yet scored |
+| 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 5 |
+| 1 · TinyStories student, fine-tuned on paraphrases + constrained decoding (FP32) | 78.8 MB FP32 | 65.4% (85) | 83.8% | **34/39** | 2 |
 
-Approach 2 figures are from its own evaluation (seed 42, current gate). The frozen approach 1 student was
-scored through the previous gate version; the fine-tuned student's exact match comes from its training run
-and its safety has not been scored yet. Scoring script:
+Approach 2 figures are from its own evaluation (seed 42, current gate). Approach 1 rows were scored through
+the current gate in `decision_layer/python/` ([`approach1_distilled_student/results/fresh_set_through_gate.json`](approach1_distilled_student/results/fresh_set_through_gate.json)).
+Scoring script:
 [`evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py`](evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py);
 per-request predictions are in [`evaluation/results/`](evaluation/results/).
 

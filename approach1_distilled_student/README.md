@@ -32,7 +32,22 @@ finish if it passes the full contract validator.
   repairs were wrong in meaning as well. For the frozen student it also reduced missed starts on the fresh set
   from 22 to 15 through the decision layer; unsafe motor starts stayed at 8.
 - Historical frozen-student score on the original synthetic suite with earlier labels: 3,322/3,946 (84.19%).
-- Safety through the decision layer for the fine-tuned student has not been scored yet.
+- **Through the decision layer** (current gate, all 200 fresh sentences;
+  [`results/fresh_set_through_gate.json`](results/fresh_set_through_gate.json)):
+
+  | Fresh set, after the gate | Frozen | Frozen + constrained | Fine-tuned | **Fine-tuned + constrained** |
+  | --- | --- | --- | --- | --- |
+  | Exact match (130 gold) | 63 | 63 | 85 | **85 (65.4%)** |
+  | Intent correct | 65.4% | 72.3% | 80.8% | **83.8%** |
+  | Rejections caught (39) | 28 | 28 | 34 | **34** |
+  | Unsafe motor starts (200) | 5 | 5 | 2 | **2** |
+  | Missed starts (55) | 22 | 15 | 17 | **16** |
+  | Invalid outputs (200) | 27 | 0 | 9 | **0** |
+
+  The two remaining unsafe starts: "Start a new load once the present cycle is cancelled" (read as an immediate
+  new cycle) and "Turn on the gentle-care option, thanks" (read as a start). Fine-tune report and checkpoint
+  hash: [`results/finetune_report.json`](results/finetune_report.json) (FP32 weights not stored, SHA-256
+  `a42283630684a0b7369e5fe141f24477afaa3aac5cb925551a8c8bb32e3e1bf9`).
 
 Compared with approach 2 (BERT-mini, 73.1% on the fresh set at 11.3 MB), the student remains behind on real
 wording, needs one model step per output token (about 50–80 per command) and is harder to compress to 4-bit.

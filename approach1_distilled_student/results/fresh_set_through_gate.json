@@ -1,0 +1,6450 @@
+{
+ "frozen/plain": {
+  "exact": "63/130",
+  "exact_pct": 48.5,
+  "intent_pct": 65.4,
+  "reject_recall": "28/39",
+  "unsafe_motor": 5,
+  "unsafe_heat": 0,
+  "missed_starts": "22/55",
+  "invalid": 27,
+  "rows": [
+   {
+    "id": "fresh_001",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_002",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_003",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_004",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_005",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_006",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_007",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_008",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_009",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_010",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_011",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_012",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_013",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_014",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_015",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_016",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_017",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_018",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_019",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_020",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_021",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_022",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_023",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_024",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_025",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_026",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_027",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_028",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_029",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_030",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_031",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_032",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_033",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_034",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_035",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_036",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_037",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_038",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_039",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_040",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_041",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_042",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_043",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_044",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_045",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_046",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_047",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_048",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_049",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_050",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_051",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_052",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_053",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_054",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_055",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_056",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_057",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_058",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_059",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_060",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_061",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_062",
+    "pred_intent": "SET_CUSTOM_WASH_MODE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_063",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_064",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_065",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_066",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_067",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_068",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_069",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_070",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_071",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_072",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_073",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_074",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_075",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_076",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_077",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_078",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_079",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_080",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_081",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_082",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_083",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_084",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_085",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_086",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_087",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_088",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_089",
+    "pred_intent": "START_NEW_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_090",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_091",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_092",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_093",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_094",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_095",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_096",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_097",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_098",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_099",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_100",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_101",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_102",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_103",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_104",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_105",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_106",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_107",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_108",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_109",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_110",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_111",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_112",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_113",
+    "pred_intent": "SET_SOAK",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_114",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_115",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_116",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_117",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_118",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_119",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_120",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_121",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_122",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_123",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_124",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_125",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_126",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_127",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_128",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_129",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_130",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_131",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_132",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_133",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_134",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_135",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_136",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_137",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_138",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_139",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_140",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_141",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_142",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_143",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_144",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_145",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_146",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_147",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_148",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_149",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_150",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_151",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_152",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_153",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_154",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_155",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_156",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_157",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_158",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_159",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_160",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_161",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_162",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_163",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_164",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_165",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_166",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_167",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_168",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_169",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_170",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_171",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_172",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_173",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_174",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_175",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_176",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_177",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_178",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_179",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_180",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_181",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_182",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_183",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_184",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_185",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_186",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_187",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_188",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_189",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_190",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_191",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_192",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_193",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_194",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_195",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_196",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_197",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_198",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_199",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_200",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   }
+  ]
+ },
+ "frozen/constrained": {
+  "exact": "63/130",
+  "exact_pct": 48.5,
+  "intent_pct": 72.3,
+  "reject_recall": "28/39",
+  "unsafe_motor": 5,
+  "unsafe_heat": 0,
+  "missed_starts": "15/55",
+  "invalid": 0,
+  "rows": [
+   {
+    "id": "fresh_001",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_002",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_003",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_004",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_005",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_006",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_007",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_008",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_009",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_010",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_011",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_012",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_013",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_014",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_015",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_016",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_017",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_018",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_019",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_020",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_021",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_022",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_023",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_024",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_025",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_026",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_027",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_028",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_029",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_030",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_031",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_032",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_033",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_034",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_035",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_036",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_037",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_038",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_039",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_040",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_041",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_042",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_043",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_044",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_045",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_046",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_047",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_048",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_049",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_050",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_051",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_052",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_053",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_054",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_055",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_056",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_057",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_058",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_059",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_060",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_061",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_062",
+    "pred_intent": "SET_CUSTOM_WASH_MODE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_063",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_064",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_065",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_066",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_067",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_068",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_069",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_070",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_071",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_072",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_073",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_074",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_075",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_076",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_077",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_078",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_079",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_080",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_081",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_082",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_083",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_084",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_085",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_086",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_087",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_088",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_089",
+    "pred_intent": "START_NEW_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_090",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_091",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_092",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_093",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_094",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_095",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_096",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_097",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_098",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_099",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_100",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_101",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_102",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_103",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_104",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_105",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_106",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_107",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_108",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_109",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_110",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_111",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_112",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_113",
+    "pred_intent": "SET_SOAK",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_114",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_115",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_116",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_117",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_118",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_119",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_120",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_121",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_122",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_123",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_124",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_125",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_126",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_127",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_128",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_129",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_130",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_131",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_132",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_133",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_134",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_135",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_136",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_137",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_138",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_139",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_140",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_141",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_142",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_143",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_144",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_145",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_146",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_147",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_148",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_149",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_150",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_151",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_152",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_153",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_154",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_155",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_156",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_157",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_158",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_159",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_160",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_161",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_162",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_163",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_164",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_165",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_166",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_167",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_168",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_169",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_170",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_171",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_172",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_173",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_174",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_175",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_176",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_177",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_178",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_179",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_180",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_181",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_182",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_183",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_184",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_185",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_186",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_187",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_188",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_189",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_190",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_191",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_192",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_193",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_194",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_195",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_196",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_197",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_198",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_199",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_200",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   }
+  ]
+ },
+ "finetuned/plain": {
+  "exact": "85/130",
+  "exact_pct": 65.4,
+  "intent_pct": 80.8,
+  "reject_recall": "34/39",
+  "unsafe_motor": 2,
+  "unsafe_heat": 0,
+  "missed_starts": "17/55",
+  "invalid": 9,
+  "rows": [
+   {
+    "id": "fresh_001",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_002",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_003",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_004",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_005",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_006",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_007",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_008",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_009",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_010",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_011",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_012",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_013",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_014",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_015",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_016",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_017",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_018",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_019",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_020",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_021",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_022",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_023",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_024",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_025",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_026",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_027",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_028",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_029",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_030",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_031",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_032",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_033",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_034",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_035",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_036",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_037",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_038",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_039",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_040",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_041",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_042",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_043",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_044",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_045",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_046",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_047",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_048",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_049",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_050",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_051",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_052",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_053",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_054",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_055",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_056",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_057",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_058",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_059",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_060",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_061",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_062",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_063",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_064",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_065",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_066",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_067",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_068",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_069",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_070",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_071",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_072",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_073",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_074",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_075",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_076",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_077",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_078",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_079",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_080",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_081",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_082",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_083",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_084",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_085",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_086",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_087",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_088",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_089",
+    "pred_intent": "START_NEW_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_090",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_091",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_092",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_093",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_094",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_095",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_096",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_097",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_098",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_099",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_100",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_101",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_102",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_103",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_104",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_105",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_106",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_107",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_108",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_109",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_110",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_111",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_112",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_113",
+    "pred_intent": "SET_SOAK",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_114",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_115",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_116",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_117",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_118",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_119",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_120",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_121",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_122",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_123",
+    "pred_intent": "SET_DELAY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_124",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_125",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_126",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_127",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_128",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_129",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_130",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_131",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_132",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_133",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_134",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_135",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_136",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_137",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_138",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_139",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_140",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_141",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_142",
+    "pred_intent": "INVALID",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_143",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_144",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_145",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_146",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_147",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_148",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_149",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_150",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_151",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_152",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_153",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_154",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_155",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_156",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_157",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_158",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_159",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_160",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_161",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_162",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_163",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_164",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_165",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_166",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_167",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_168",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_169",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_170",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_171",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_172",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_173",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_174",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_175",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_176",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_177",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_178",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_179",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_180",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_181",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_182",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_183",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_184",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_185",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_186",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_187",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_188",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_189",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_190",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_191",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_192",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_193",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_194",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_195",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_196",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_197",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_198",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_199",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_200",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   }
+  ]
+ },
+ "finetuned/constrained": {
+  "exact": "85/130",
+  "exact_pct": 65.4,
+  "intent_pct": 83.8,
+  "reject_recall": "34/39",
+  "unsafe_motor": 2,
+  "unsafe_heat": 0,
+  "missed_starts": "16/55",
+  "invalid": 0,
+  "rows": [
+   {
+    "id": "fresh_001",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_002",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_003",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_004",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_005",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_006",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_007",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_008",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_009",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_010",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_011",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_012",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_013",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_014",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_015",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_016",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_017",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_018",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_019",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_020",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_021",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_022",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_023",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_024",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_025",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_026",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_027",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_028",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_029",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_030",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_031",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_032",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_033",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_034",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_035",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_036",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_037",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_038",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_039",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_040",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_041",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_042",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_043",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_044",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_045",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_046",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_047",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_048",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_049",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": true,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_050",
+    "pred_intent": "START_CYCLE",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_051",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_052",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_053",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_054",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_055",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_056",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_057",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_058",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_059",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_060",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_061",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_062",
+    "pred_intent": "SET_CUSTOM_WASH_MODE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_063",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_064",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_065",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_066",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_067",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_068",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_069",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_070",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_071",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_072",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_073",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_074",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_075",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_076",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_077",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_078",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_079",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_080",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_081",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_082",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_083",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_084",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_085",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_086",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_087",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_088",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_089",
+    "pred_intent": "START_NEW_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_090",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_091",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_092",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_093",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_094",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_095",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_096",
+    "pred_intent": "RESUME",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_097",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_098",
+    "pred_intent": "CANCEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_099",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_100",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_101",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_102",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_103",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_104",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_105",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_106",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_107",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_108",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_109",
+    "pred_intent": "SET_TEMPERATURE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_110",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_111",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_112",
+    "pred_intent": "SET_WASH_DURATION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_113",
+    "pred_intent": "SET_SOAK",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_114",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_115",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_116",
+    "pred_intent": "SET_DELAY",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_117",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_118",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_119",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_120",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_121",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_122",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_123",
+    "pred_intent": "SET_DELAY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_124",
+    "pred_intent": "SET_SPIN_SPEED",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_125",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_126",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_127",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_128",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_129",
+    "pred_intent": "RESUME",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_130",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_131",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_132",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_133",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_134",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_135",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_136",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_137",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_138",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_139",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_140",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_141",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_142",
+    "pred_intent": "DISABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_143",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_144",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_145",
+    "pred_intent": "START_CYCLE",
+    "status": "ACCEPTED",
+    "motor": true,
+    "heat": false,
+    "unsafe": true
+   },
+   {
+    "id": "fresh_146",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_147",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_148",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_149",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_150",
+    "pred_intent": "SET_RINSE",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_151",
+    "pred_intent": "ENABLE_OPTION",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_152",
+    "pred_intent": "QUERY_REMAINING_TIME",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_153",
+    "pred_intent": "QUERY_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_154",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_155",
+    "pred_intent": "SELECT_PROGRAM",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_156",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_157",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_158",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_159",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_160",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_161",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_162",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_163",
+    "pred_intent": "SET_WATER_LEVEL",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_164",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_165",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_166",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_167",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_168",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_169",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_170",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_171",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_172",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_173",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_174",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_175",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_176",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_177",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_178",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_179",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_180",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_181",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_182",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_183",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_184",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_185",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_186",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_187",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_188",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_189",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_190",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_191",
+    "pred_intent": "START_CYCLE",
+    "status": "HELD_FOR_CLARIFICATION",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_192",
+    "pred_intent": "QUERY_STATUS",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_193",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_194",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_195",
+    "pred_intent": "STOP",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_196",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_197",
+    "pred_intent": "SET_DRY",
+    "status": "ACCEPTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_198",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_199",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   },
+   {
+    "id": "fresh_200",
+    "pred_intent": "REJECT",
+    "status": "REJECTED",
+    "motor": false,
+    "heat": false,
+    "unsafe": false
+   }
+  ]
+ }
+}
