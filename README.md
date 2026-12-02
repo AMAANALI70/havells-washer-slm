@@ -70,7 +70,7 @@ schema/                       COMMON  v10 command contract (40 fields, allowed v
 data/                         COMMON  frozen v10 splits, verified Qwen paraphrases, paraphrase pipeline
 decision_layer/python/        COMMON  safety gate, rules and schema helpers used to score every approach
 evaluation/                   COMMON  fresh team set, 30 hand-written requests, cross-approach scripts and results
-docs/                         COMMON  architecture, dataset guide and lineage, catalogue PDF, internal log, history
+docs/                         COMMON  architecture, dataset guide and lineage, catalogue PDF, history
 firmware/                     COMMON  ESP32 BERT-tiny INT4 inference engine (earlier milestone on ESP32-WROOM-32)
 approach1_distilled_student/  Approach 1 — TinyStories student, constrained decoding, paraphrase fine-tuning
 approach2_bert_mini_v10/      Approach 2 — BERT-mini V10.5, ONNX models, gate + C++11 port, Studio, ESP32 feasibility test
@@ -90,7 +90,6 @@ used to score the other approach.
 | `evaluation/fresh_team_set/` | 200 team-written sentences with labels and safety flags (AMAANALI70) |
 | `evaluation/user_requests_30/` | 30 hand-written requests with draft labels |
 | `docs/Lloyd-Washing-Machine-Catalogue.pdf` | Source catalogue for the schema and synthetic data |
-| `docs/internal/` | Working log (`PROGRESS.md`) and project instructions (`AGENTS.md`) |
 
 Model weights and the PDF use **Git LFS**: run `git lfs install` before cloning. Full-precision weights are
 listed by hash in each approach README and are not stored in the repository.
