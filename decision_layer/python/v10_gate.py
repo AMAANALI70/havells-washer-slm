@@ -110,7 +110,8 @@ MODIFICATION_RE = re.compile(
     r"\b(?:change|adjust|modify|update|keep|correct(?:ing)?|fix(?:ing)?)\s+(?:the\s+)?(?:selected\s+|washing\s+|wash\s+)?"
     r"(?:temp(?:erature)?|cycle\s+time|time|duration|spin\s+speed|spin|water\s+level|programme|program)\b|"
     r"\b(?:instead\s+of|rather\s+than|make\s+it\s+just)\b|"
-    r"\b(?:revise|switch)\s+(?:the\s+)?(?:programme|program|cycle)\b", re.I)
+    r"\b(?:revise|switch)\s+(?:the\s+)?(?:programme|program|cycle)\b|"
+    r"^\s*(?:please\s+|can\s+you\s+|could\s+you\s+)?(?:also\s+)?add\b", re.I)  # "add a soak / add prewash": a stage, not a start
 # explicit "select, but do not start" wording: a cycle start is downgraded to a settings update (motor off)
 NO_START_RE = re.compile(
     r"\bwith\s+no\s+(?:cycle|wash)\s+(?:started|running)\b|\bwithout\s+start(?:ing)?\b|\b(?:don'?t|do\s+not)\s+start\b|"

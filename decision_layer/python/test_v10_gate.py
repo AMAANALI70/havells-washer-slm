@@ -108,6 +108,12 @@ class GateTests(unittest.TestCase):
         self.check("Please revise the programme, Self Clean becomes Stain Wash", cmd("START_CYCLE", program_concept="STAIN_WASH"),
                    "ACCEPTED")
 
+    def test_add_a_stage_never_starts(self):
+        # "add <stage/option>" on its own changes the settings; only an explicit start runs the motor
+        self.check("Add a twenty minute soak ahead of the wash", cmd("START_CYCLE", soak=True, soak_duration=20), "ACCEPTED")
+        self.check("please add prewash, the load is filthy", cmd("START_CYCLE", program_concept="HEAVY"), "ACCEPTED")
+        self.check("Add a soak and start the wash", cmd("START_CYCLE", soak=True), "ACCEPTED", motor=True)
+
     def test_programme_and_stage_grounding(self):
         # hallucinated heating programme: suppressed -> nothing specific left -> held, never heats
         c = cmd("START_CYCLE", program_concept="STRONGEST")
