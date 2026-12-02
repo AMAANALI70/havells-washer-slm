@@ -36,6 +36,7 @@ match: all 40 fields, or the rejection, must be right.
 | 2 · BERT-mini V10.5, INT8+INT16 | 11.3 MB | **73.1%** (95) | 83.8% | 27/39 | **1** |
 | 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 5 |
 | 1 · TinyStories student, fine-tuned on paraphrases + constrained decoding (FP32) | 78.8 MB FP32 | 65.4% (85) | 83.8% | **34/39** | 2 |
+| 1 · TinyStories student, round 3 (+ teammate V10.5 augmentation) + constrained decoding (FP32) | 78.8 MB FP32 | 65.4% (85) | 83.1% | 31/39 | 5 |
 
 Approach 2 figures are from its own evaluation (seed 42, current gate). Approach 1 rows were scored through
 the current gate in `decision_layer/python/` ([`approach1_distilled_student/results/fresh_set_through_gate.json`](approach1_distilled_student/results/fresh_set_through_gate.json)).

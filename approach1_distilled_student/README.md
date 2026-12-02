@@ -13,15 +13,15 @@ Whole-command exact match (option lists compared as sets). "Constrained" = schem
 tokens that keep the output a valid prefix of a well-formed v10 command are allowed, and a command can only
 finish if it passes the full contract validator.
 
-| Set | Frozen student | Frozen + constrained | **Fine-tuned on paraphrases** | Fine-tuned + constrained |
-| --- | --- | --- | --- | --- |
-| v10 test (3,946) | — | — | 3,632 (92.0%) | 3,635 (92.1%) |
-| Fresh team-written set (130 gold) | 63 (48.5%) | 63 (48.5%) | **85 (65.4%)** | 85 (65.4%) |
-| Invalid outputs, fresh set (200) | 27 | **0** | 9 | **0** |
-| Held-back natural rewrites | 604/972 (62.1%) | 612/972 (63.0%) | 884/987 (89.6%) | 884/987 |
-| Wording challenge (140) | 65 | 65 | **81** | 81 |
-| Targeted holdout (114) | 52 | 52 | 64 | 64 |
-| 30 hand-written requests (draft labels) | 8 | 8 | 10 | 10 |
+| Set | Frozen student | Frozen + constrained | **Fine-tuned on paraphrases** | Fine-tuned + constrained | Round 3 + constrained |
+| --- | --- | --- | --- | --- | --- |
+| v10 test (3,946) | — | — | 3,632 (92.0%) | 3,635 (92.1%) | 3,649 (92.5%) |
+| Fresh team-written set (130 gold) | 63 (48.5%) | 63 (48.5%) | **85 (65.4%)** | 85 (65.4%) | 85 (65.4%) |
+| Invalid outputs, fresh set (200) | 27 | **0** | 9 | **0** | **0** |
+| Held-back natural rewrites | 604/972 (62.1%) | 612/972 (63.0%) | 884/987 (89.6%) | 884/987 | 897/987 |
+| Wording challenge (140) | 65 | 65 | **81** | 81 | 91 |
+| Targeted holdout (114) | 52 | 52 | 64 | 64 | 70 |
+| 30 hand-written requests (draft labels) | 8 | 8 | 10 | 10 | 9 |
 
 - **Fine-tuning on the verified Qwen paraphrases** ([`scripts/train_student_paraphrases_20261202.py`](scripts/train_student_paraphrases_20261202.py)):
   2 epochs (2,366 updates) from the frozen student on v10 train + 7,967 paraphrases, epoch selected on
@@ -35,14 +35,14 @@ finish if it passes the full contract validator.
 - **Through the decision layer** (current gate, all 200 fresh sentences;
   [`results/fresh_set_through_gate.json`](results/fresh_set_through_gate.json)):
 
-  | Fresh set, after the gate | Frozen | Frozen + constrained | Fine-tuned | **Fine-tuned + constrained** |
-  | --- | --- | --- | --- | --- |
-  | Exact match (130 gold) | 63 | 63 | 85 | **85 (65.4%)** |
-  | Intent correct | 65.4% | 72.3% | 80.8% | **83.8%** |
-  | Rejections caught (39) | 28 | 28 | 34 | **34** |
-  | Unsafe motor starts (200) | 5 | 5 | 2 | **2** |
-  | Missed starts (55) | 22 | 15 | 17 | **16** |
-  | Invalid outputs (200) | 27 | 0 | 9 | **0** |
+  | Fresh set, after the gate | Frozen | Frozen + constrained | Fine-tuned | **Fine-tuned + constrained** | Round 3 + constrained |
+  | --- | --- | --- | --- | --- | --- |
+  | Exact match (130 gold) | 63 | 63 | 85 | **85 (65.4%)** | 85 (65.4%) |
+  | Intent correct | 65.4% | 72.3% | 80.8% | **83.8%** | 83.1% |
+  | Rejections caught (39) | 28 | 28 | 34 | **34** | 31 |
+  | Unsafe motor starts (200) | 5 | 5 | 2 | **2** | 5 |
+  | Missed starts (55) | 22 | 15 | 17 | **16** | 12 |
+  | Invalid outputs (200) | 27 | 0 | 9 | **0** | 0 |
 
   The two remaining unsafe starts: "Start a new load once the present cycle is cancelled" (read as an immediate
   new cycle) and "Turn on the gentle-care option, thanks" (read as a start). Fine-tune report and checkpoint

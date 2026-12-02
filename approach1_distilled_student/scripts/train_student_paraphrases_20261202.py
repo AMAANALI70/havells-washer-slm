@@ -113,6 +113,8 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--output", required=True, type=Path)
+    ap.add_argument("--extra-train", type=Path, action="append", default=[],
+                    help="additional training-only jsonl files (e.g. the teammate's V10.5 augmentation)")
     a = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from student_constrained_decoding_20261202 import generate_constrained
@@ -131,9 +133,12 @@ def main():
     bucket = lambda r: int(hashlib.sha256((r.get("source_id") or r["id"]).encode()).hexdigest(), 16) % 10
     aug_val = [r for r in aug if bucket(r) == 0]
     rows = train + [r for r in aug if bucket(r) != 0]
+    extra_rows = [r for path in a.extra_train for r in read(path)]
+    rows += extra_rows
     examples = [e for e in (encode(tok, r) for r in rows) if e is not None]
     validation = read(ROOT / "data/encoder_catalogue_v10_20261111/validation.jsonl")[:1000]
-    emit("inputs", parent_sha256=parent_sha, train_rows=len(train), augmented_train=len(rows) - len(train),
+    emit("inputs", parent_sha256=parent_sha, train_rows=len(train), augmented_train=len(rows) - len(train) - len(extra_rows),
+         extra_train=len(extra_rows),
          encoded=len(examples), aug_val=len(aug_val), gpu=torch.cuda.get_device_name())
 
     def selection_score():
