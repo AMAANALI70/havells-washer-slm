@@ -10,21 +10,9 @@ accuracy on the S3 are the next milestone; no washer model has been measured on 
 
 ## Pipeline (shared by every approach)
 
-```text
-Request text
-   │  WordPiece / BPE tokenizer
-   ▼
-Model (one of the approaches below)                  ← interprets: intent, programme, load, soil,
-   │                                                     temperature, spin, water, timings, options …
-   ▼
-Canonical v10 command  —or—  {"reject": true}        ← schema/ (40 fields, allowed values, validator)
-   │
-   ▼
-Decision layer (decision_layer/)                     ← decides: ACCEPTED / HELD / REJECTED,
-   │  device profile · machine state · ordered rules       motor and heater permission
-   ▼
-Machine-specific command → controller
-```
+<p align="center">
+  <img src="docs/diagrams/shared_pipeline.svg" alt="Pipeline shared by every approach: request text, WordPiece or BPE tokenizer, the model (Approach 1 TinyStories student distilled from a Qwen3-4B teacher, or Approach 2 BERT-mini with 39 heads) which interprets intent, programme, load, soil, temperature, spin, water, timings and options, the canonical v10 command or reject defined by schema/, the decision layer (device profile, machine state, ordered rules) which decides ACCEPTED with motor and heater permission or HELD/REJECTED, then the machine-specific command to the controller" width="100%" />
+</p>
 
 Architecture rationale: [`docs/architecture.md`](docs/architecture.md). The decision layer never adds a
 setting the model did not produce; it only accepts, suppresses, holds or rejects (rule list at the top of
