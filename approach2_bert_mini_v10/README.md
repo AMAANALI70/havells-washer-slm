@@ -42,6 +42,10 @@ The ONNX numbers come from [`models/onnx_eval_v10_5.json`](models/onnx_eval_v10_
 - **Gate rules added after scoring:** the question rule and the "add …" rule were added after the fresh set was first scored. Both are reported as post-hoc.
 - **Full history:** V10.1 → V10.5, the seed study and all intermediate numbers are in [`experiments/experiment_v10_2_realworld/README.md`](experiments/experiment_v10_2_realworld/README.md).
 
+## Feasibility test on real hardware
+
+A TinyStories 260K transformer (5 layers, ~260 K parameters, 1.06 MB FP32) runs on a physical classic ESP32 (ESP32-D0WD-V3, 160 MHz, 4 MB flash, no PSRAM). It reaches about 3.8 tokens/s at an 8-token context and 2.08 tokens/s at a 64-token context, and is stable under FreeRTOS. Firmware, serial-log screenshots and details are in [`feasibility_esp32_tinystories/`](feasibility_esp32_tinystories/README.md). This is a historical feasibility benchmark, not the washer model.
+
 ## Contents
 
 ```text
@@ -57,6 +61,7 @@ approach2_bert_mini_v10/
 │   ├── experiment_3d_6_revision/embedded_core/   C++11 port of the v10 gate (own regex engine) + golden parity tests
 │   ├── experiment_3d_9_constraint_paraphrase/quantization/   FP32/FP16/INT8/INT4 study (simulated PyTorch variants)
 │   └── experiment_3d_4/tokenizer/   WordPiece tokenizer used by every model here
+├── feasibility_esp32_tinystories/   on-device feasibility test: TinyStories 260K transformer on a physical ESP32 (firmware + logs)
 ├── studio/                          ESP32 AI Studio: runs the ONNX model, the gate (TypeScript port) and a 3D washer in the browser
 │   └── DEMO.md                      demo script with 13 verified sentences
 └── docs/
