@@ -6,25 +6,34 @@ teacher's answers and probability distillation to write the compact command JSON
 `Request: …\nCommand:`. The output is parsed into the 40-field v10 command and passed to the common
 decision layer.
 
-## Results of the frozen student (FP32, no compression)
+## Results
 
-| Set | Exact match |
-| --- | --- |
-| Original synthetic suite (historical, earlier labels) | 3,322/3,946 (84.19%) |
-| Fresh team-written set (130 labelled, common evaluation) | 63 (48.5%), 27 invalid outputs on 200 |
-| Held-back natural rewrites (972) | 604 (62.1%) |
-| Wording challenge (140) / targeted holdout (114) | 65 / 52 |
+Whole-command exact match (option lists compared as sets). "Constrained" = schema-constrained greedy decoding
+([`scripts/student_constrained_decoding_20261202.py`](scripts/student_constrained_decoding_20261202.py)): only
+tokens that keep the output a valid prefix of a well-formed v10 command are allowed, and a command can only
+finish if it passes the full contract validator.
 
-Compared with the encoder approaches it produces more malformed outputs, needs one model step per output
-token (about 50–80 per command) and is harder to compress to 4-bit.
+| Set | Frozen student | Frozen + constrained | **Fine-tuned on paraphrases** | Fine-tuned + constrained |
+| --- | --- | --- | --- | --- |
+| v10 test (3,946) | — | — | 3,632 (92.0%) | 3,635 (92.1%) |
+| Fresh team-written set (130 gold) | 63 (48.5%) | — | **85 (65.4%)** | 85 (65.4%) |
+| Invalid outputs, fresh set (200) | 27 | — | 9 | **0** |
+| Held-back natural rewrites | 604/972 (62.1%) | — | 884/987 (89.6%) | 884/987 |
+| Wording challenge (140) | 65 | 65 | **81** | 81 |
+| Targeted holdout (114) | 52 | 52 | 64 | 64 |
+| 30 hand-written requests (draft labels) | 8 | 8 | 10 | 10 |
 
-## Improvements in progress
+- **Fine-tuning on the verified Qwen paraphrases** ([`scripts/train_student_paraphrases_20261202.py`](scripts/train_student_paraphrases_20261202.py)):
+  2 epochs (2,366 updates) from the frozen student on v10 train + 7,967 paraphrases, epoch selected on
+  validation and held-back paraphrases (Kaggle, 956 s on one T4). Held-back rows are the paraphrases of ~10% of
+  source requests; the frozen student's 604/972 was measured on the encoder's 972-row version of that split.
+- **Constrained decoding removes malformed outputs** (invalid 27 → 0 frozen, 9 → 0 fine-tuned) but does not
+  change accuracy: the requests it repairs were wrong in meaning as well.
+- Historical frozen-student score on the original synthetic suite with earlier labels: 3,322/3,946 (84.19%).
+- Safety through the decision layer for the fine-tuned student has not been scored yet.
 
-- **Schema-constrained decoding** ([`scripts/student_constrained_decoding_20261202.py`](scripts/student_constrained_decoding_20261202.py)):
-  at every step only tokens that keep the output a valid prefix of a well-formed v10 command are allowed, and a
-  command can only finish if it passes the full contract validator. No retraining.
-- **Fine-tuning on the verified Qwen paraphrases** ([`scripts/train_student_paraphrases_20261202.py`](scripts/train_student_paraphrases_20261202.py),
-  Kaggle cell alongside): v10 train + the verified Qwen paraphrases in `data/qwen_paraphrases_20261202/`, with a held-back split.
+Compared with approach 2 (BERT-mini, 73.1% on the fresh set at 11.3 MB), the student remains behind on real
+wording, needs one model step per output token (about 50–80 per command) and is harder to compress to 4-bit.
 
 ## Contents
 

@@ -1,30 +1,32 @@
 # Havells washing machine command dataset
 
+> Files referenced here that belong to the original working repositories are named in plain text; they are not part of this review repository.
+
 This dataset teaches the student to turn a natural-language washing machine request into a structured command. Each JSONL line has an `id` for traceability, an `input` containing the request, and an `output` containing the expected interpretation. The command describes what the user asked for. The controller separately determines whether the connected washer can carry it out in its current state.
 
 ## Which dataset this describes
 
-The main reference here is the [current policy export](../model/exports/encoder_semantic_repair_20261029_r1/manifest.json), which uses command schema v10. It contains 19,734 training rows and 319 development validation rows. The latest TinyStories continuation selects 256 distinct TRAIN requests from this export. The expected labels check Qwen's independently generated answers. Both student arms learn from the accepted Qwen answers, and one arm also uses the teacher's probabilities.
+The main reference here is the current policy export, which uses command schema v10. It contains 19,734 training rows and 319 development validation rows. The latest TinyStories continuation selects 256 distinct TRAIN requests from this export. The expected labels check Qwen's independently generated answers. Both student arms learn from the accepted Qwen answers, and one arm also uses the teacher's probabilities.
 
 ## Where the evaluation scores come from
 
-Each evaluation request has a reference command where labels are available. The evaluator parses the student's answer and checks whether the whole canonical command equals that reference. A schema-valid answer with one wrong field is still a miss. A correctly predicted rejection also counts as a match. The scores below are measured on the host. [Pilot evaluator](../model/run_student_span_kd_pilot.py)
+Each evaluation request has a reference command where labels are available. The evaluator parses the student's answer and checks whether the whole canonical command equals that reference. A schema-valid answer with one wrong field is still a miss. A correctly predicted rejection also counts as a match. The scores below are measured on the host. Pilot evaluator
 
 | Suite | Origin and purpose | Rows in the current export |
 | --- | --- | ---: |
-| [Original](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/original.jsonl) | Broad synthetic test split carried forward from the original catalogue dataset through the policy export. It covers ordinary controls, programmes, settings, options, and rejections. | 3,946 total, 3,944 eligible after two policy ambiguity flags |
-| [Targeted](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/targeted.jsonl) | Purpose-built supplemental development requests from the schema-v10 run1 pack. They stress distinctions such as option on/off and corrections. | 214 |
-| [R4 development](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/r4_development.jsonl) | Separate supplemental development set from the R4b policy iteration. It measures behavior on that earlier development set. | 53 |
-| [Owner 21](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/owner_21.jsonl) | Owner-provided development requests with reference labels. They include natural phrasing and compound requests. | 21 |
-| [Owner 24](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/owner_24.jsonl) | Separate owner request set with inputs only in this export. It supports reviewing predictions. There is no reference-based accuracy to report. | 24 |
-| [Numeric diagnostic](../model/exports/encoder_semantic_repair_20261029_r1/evaluation/numeric_diagnostic.jsonl) | Dedicated diagnostic from the aligned student KD preparation. It tests exact numbers and whether each number lands in the correct field, such as wash versus soak duration. | 21 |
-| [Current-policy validation](../model/exports/encoder_semantic_repair_20261029_r1/validation.jsonl) | Development split of the current semantic-repair export, scored against current-policy references. | 319 |
+| Original | Broad synthetic test split carried forward from the original catalogue dataset through the policy export. It covers ordinary controls, programmes, settings, options, and rejections. | 3,946 total, 3,944 eligible after two policy ambiguity flags |
+| Targeted | Purpose-built supplemental development requests from the schema-v10 run1 pack. They stress distinctions such as option on/off and corrections. | 214 |
+| R4 development | Separate supplemental development set from the R4b policy iteration. It measures behavior on that earlier development set. | 53 |
+| Owner 21 | Owner-provided development requests with reference labels. They include natural phrasing and compound requests. | 21 |
+| Owner 24 | Separate owner request set with inputs only in this export. It supports reviewing predictions. There is no reference-based accuracy to report. | 24 |
+| Numeric diagnostic | Dedicated diagnostic from the aligned student KD preparation. It tests exact numbers and whether each number lands in the correct field, such as wash versus soak duration. | 21 |
+| Current-policy validation | Development split of the current semantic-repair export, scored against current-policy references. | 319 |
 
-[Suite assembly and lineage](../data/prepare_final_teacher.py) · [Numeric and owner diagnostic inputs](../data/prepare_student_span_pilot.py)
+Suite assembly and lineage · Numeric and owner diagnostic inputs
 
 ### Historical TinyStories checkpoint
 
-These are the original development results for the selected TinyStories checkpoint after training with human-approved commands plus Qwen probability supervision. The earlier review reproduced the reported scores by independently parsing the archived raw predictions. [Historical evaluation and error counts](washer-kd-review-20261026.md)
+These are the original development results for the selected TinyStories checkpoint after training with human-approved commands plus Qwen probability supervision. The earlier review reproduced the reported scores by independently parsing the archived raw predictions. Historical evaluation and error counts
 
 | Suite | Whole-command matches | Accuracy |
 | --- | ---: | ---: |
@@ -35,7 +37,7 @@ These are the original development results for the selected TinyStories checkpoi
 
 ### Later TinyStories continuation
 
-The completed Kaggle comparison, version 364770921, evaluated the frozen parent and two continuations from those same weights. Both continuations trained on the same 256 Qwen answers. The second also used Qwen probabilities. The table uses the results transcribed in the project review. [Project results and saved-run link](havells-meeting-content.md)
+The completed Kaggle comparison, version 364770921, evaluated the frozen parent and two continuations from those same weights. Both continuations trained on the same 256 Qwen answers. The second also used Qwen probabilities. The table uses the results transcribed in the project review. Project results and saved-run link
 
 | Suite | Frozen parent | Qwen answers | Qwen answers + probabilities |
 | --- | ---: | ---: | ---: |
@@ -44,7 +46,7 @@ The completed Kaggle comparison, version 364770921, evaluated the frozen parent 
 
 The project review also reports that the two continuations tied on Targeted at **180/214 (84.11%)**, Owner 21 at **17/21 (80.95%)**, and Numeric at **4/21 (19.05%)**. It reports **6, 12, and 14** invalid outputs in the main comparison, in checkpoint order. Invalid outputs are counts of answers that failed parsing or validation. The parent and the continuations should be compared within the same evaluation row. The historical 84.19% and the later 83.90% use the same starting weights but different evaluation counts and scoring contexts. The earlier raw results and the later project readout establish their respective numerators.
 
-The structured encoder's **188/319 (58.93%)** came from a separate matched encoder experiment on the current development pack. Both encoder arms scored 188. For comparison with TinyStories, the relevant TinyStories row is the 319-request current-policy validation row, with the model and run identified. [Encoder experiment results](encoder-option-targeted-results-20261031.md)
+The structured encoder's **188/319 (58.93%)** came from a separate matched encoder experiment on the current development pack. Both encoder arms scored 188. For comparison with TinyStories, the relevant TinyStories row is the 319-request current-policy validation row, with the model and run identified. Encoder experiment results
 
 ## How to read an output
 
@@ -58,7 +60,7 @@ A supported command has one main intent and 39 additional fields. A rejection is
 - **Named labels.** “Select Power and leave the washer idle” refers to the `POWER` programme. “Save this setup to My Cycle” asks to save a favourite. “Select My Cycle” asks to select the stored programme. A programme name containing a number does not fill a separate numeric setting.
 - **Compound request.** “Soak for 12 minutes, then wash for 18 minutes” records a run with `soak=true`, `soak_duration=12`, and `wash_duration=18`.
 
-The current teacher policy treats "gently" as an expressed Gentle programme. It treats "carefully" as an inference, using Wool for careful washing of wool clothes. Dirty wording supplies heavy soil without automatically selecting the Heavy programme. These rules differ from some older field-guide examples. "Make the wash last 18 minutes" uses the run intent under this policy. Explicit setting-only wording takes the setting intent. [Frozen teacher policy](../model/exports/encoder_semantic_repair_20261029_r1/teacher-system.txt)
+The current teacher policy treats "gently" as an expressed Gentle programme. It treats "carefully" as an inference, using Wool for careful washing of wool clothes. Dirty wording supplies heavy soil without automatically selecting the Heavy programme. These rules differ from some older field-guide examples. "Make the wash last 18 minutes" uses the run intent under this policy. Explicit setting-only wording takes the setting intent. Frozen teacher policy
 
 ## Intent glossary
 
@@ -224,4 +226,4 @@ Each row counts once by its main intent or rejection. A command can also have se
 | `REJECT` | 1,546 | 17 |
 | **Total** | **19,734** | **319** |
 
-[Schema v10 implementation](../data/command_contract_v10.py) · [Catalogue inventory](lloyd-catalogue-inventory.md) · [Earlier v8 dataset and lineage](gemma-v8-catalogue-dataset.md)
+Schema v10 implementation · Catalogue inventory · Earlier v8 dataset and lineage

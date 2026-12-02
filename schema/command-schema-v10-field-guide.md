@@ -1,5 +1,7 @@
 # Version-10 washing-command field guide
 
+> Files referenced here that belong to the original working repositories are named in plain text; they are not part of this review repository.
+
 Source of truth: `data/command_contract_v10.py`, inheriting the allowed values
 and 40 canonical fields from `data/command_contract_v8.py` and
 `data/command_contract.py`. This is a semantic request schema, not a list of
@@ -14,7 +16,7 @@ requesting a controller operation. Rejection is the separate output
 `{"reject":true}`.
 
 Canonical null/empty values are placeholders for unmentioned details, not
-physical machine settings. The [device-default policy](device-default-resolution-policy-20261023.md)
+physical machine settings. The device-default policy
 defines when the deterministic layer may apply a verified model-specific
 default or an equivalent operation. It must not silently replace a requested
 programme, constraint or exact setting with an incompatible default.

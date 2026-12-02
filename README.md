@@ -47,6 +47,7 @@ exact match: all 40 fields, or the rejection, must be right.
 | --- | --- | --- | --- | --- | --- |
 | 2 · BERT-mini V10.5, INT8+INT16 | 11.3 MB | **73.1%** (95) | 83.8% | 27/39 | **1** |
 | 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 8 |
+| 1 · TinyStories student, fine-tuned on paraphrases (FP32) | 78.8 MB FP32 | 65.4% (85) | — | — | not yet scored |
 
 Approach 2 figures are from its own evaluation (seed 42, current gate). Approach 1 was scored with
 [`evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py`](evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py);

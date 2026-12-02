@@ -1,9 +1,11 @@
+> Files referenced here that belong to the original working repositories are named in plain text; they are not part of this review repository.
+
 Proposed Architecture
 
 Current experiment scope (2026-10-17): the shared dataset will cover all models
 in the supplied catalogue. The first application trial can use one configured
 appliance, with the multi-device registry deferred. See
-[the catalogue dataset scope](catalogue-dataset-scope.md) for interpretation,
+the catalogue dataset scope for interpretation,
 capability checking and later interoperability boundaries. This is a plan, not
 an implemented appliance-control path.
 
