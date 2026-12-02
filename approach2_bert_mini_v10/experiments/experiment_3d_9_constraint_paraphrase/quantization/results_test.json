@@ -1,0 +1,2646 @@
+{
+  "split": "test",
+  "n": 3000,
+  "checkpoint": "best_validation_model.pt",
+  "torch": "2.8.0+cpu",
+  "variants": {
+    "fp32": {
+      "packed_bytes": 44876532,
+      "packed_mb": 44.88,
+      "file_mb": 44.92,
+      "compression_vs_fp32": 1.0,
+      "model": {
+        "strict_em": 84.33,
+        "em_excl_constraints": 85.2,
+        "intent_accuracy": 96.77,
+        "intent_macro_f1": 0.897,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 99.02,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 92.73,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.43,
+          "dry_source": 99.9,
+          "intent": 96.77,
+          "load_type": 99.7,
+          "load_type_source": 99.63,
+          "options": 99.13,
+          "program_concept": 98.9,
+          "program_source": 95.9,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.77,
+          "soak_source": 100.0,
+          "soil_level": 93.53,
+          "soil_level_source": 95.7,
+          "spin_speed": 99.97,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.93,
+          "stain_type_source": 100.0,
+          "temperature": 99.97,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.7,
+          "wash_duration_source": 100.0,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 100.0,
+        "agree_with_fp32_intent": 100.0
+      },
+      "pipeline": {
+        "em": 83.47,
+        "em_excl_constraints": 84.03,
+        "intent_accuracy": 96.87,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 423,
+          "ACCEPTED": 2577
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 24,
+        "n": 24,
+        "accepted": 13,
+        "differences": []
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 5.32,
+          "p95_ms": 8.06
+        },
+        "threads_8": {
+          "median_ms": 5.63,
+          "p95_ms": 6.36
+        }
+      }
+    },
+    "fp16": {
+      "packed_bytes": 22438266,
+      "packed_mb": 22.44,
+      "file_mb": 22.48,
+      "compression_vs_fp32": 2.0,
+      "model": {
+        "strict_em": 84.33,
+        "em_excl_constraints": 85.2,
+        "intent_accuracy": 96.77,
+        "intent_macro_f1": 0.897,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 99.02,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 92.73,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.43,
+          "dry_source": 99.9,
+          "intent": 96.77,
+          "load_type": 99.7,
+          "load_type_source": 99.63,
+          "options": 99.17,
+          "program_concept": 98.9,
+          "program_source": 95.87,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.77,
+          "soak_source": 100.0,
+          "soil_level": 93.53,
+          "soil_level_source": 95.7,
+          "spin_speed": 99.97,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.93,
+          "stain_type_source": 100.0,
+          "temperature": 99.97,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.7,
+          "wash_duration_source": 100.0,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 99.93,
+        "agree_with_fp32_intent": 100.0
+      },
+      "pipeline": {
+        "em": 83.47,
+        "em_excl_constraints": 84.03,
+        "intent_accuracy": 96.87,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 423,
+          "ACCEPTED": 2577
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 24,
+        "n": 24,
+        "accepted": 13,
+        "differences": []
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 58.12,
+          "p95_ms": 130.59
+        },
+        "threads_8": {
+          "median_ms": 49.07,
+          "p95_ms": 99.85
+        }
+      }
+    },
+    "int8_w": {
+      "packed_bytes": 11343334,
+      "packed_mb": 11.34,
+      "file_mb": 11.4,
+      "compression_vs_fp32": 3.96,
+      "model": {
+        "strict_em": 84.53,
+        "em_excl_constraints": 85.43,
+        "intent_accuracy": 97.07,
+        "intent_macro_f1": 0.9071,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 99.039,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 92.73,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.4,
+          "dry_source": 99.9,
+          "intent": 97.07,
+          "load_type": 99.67,
+          "load_type_source": 99.5,
+          "options": 99.13,
+          "program_concept": 99.03,
+          "program_source": 96.17,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.77,
+          "soak_source": 100.0,
+          "soil_level": 93.57,
+          "soil_level_source": 95.73,
+          "spin_speed": 99.97,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.93,
+          "stain_type_source": 100.0,
+          "temperature": 99.97,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.7,
+          "wash_duration_source": 100.0,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 98.5,
+        "agree_with_fp32_intent": 99.6
+      },
+      "pipeline": {
+        "em": 83.63,
+        "em_excl_constraints": 84.27,
+        "intent_accuracy": 97.17,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 420,
+          "ACCEPTED": 2580
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 22,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 10,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "spin_speed_constraint": "NOT_LOW",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 14,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 9.75,
+          "p95_ms": 14.58
+        },
+        "threads_8": {
+          "median_ms": 14.15,
+          "p95_ms": 16.68
+        }
+      }
+    },
+    "int8_dynamic": {
+      "packed_bytes": 11343334,
+      "packed_mb": 11.34,
+      "file_mb": 11.41,
+      "compression_vs_fp32": 3.96,
+      "model": {
+        "strict_em": 82.77,
+        "em_excl_constraints": 83.7,
+        "intent_accuracy": 96.6,
+        "intent_macro_f1": 0.8882,
+        "constraint_rows_correct": "624/684",
+        "mean_head_accuracy": 98.991,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 94.63,
+          "disabled_options": 100.0,
+          "dry": 100.0,
+          "dry_duration": 99.47,
+          "dry_source": 99.9,
+          "intent": 96.6,
+          "load_type": 99.57,
+          "load_type_source": 99.67,
+          "options": 98.83,
+          "program_concept": 97.53,
+          "program_source": 94.33,
+          "rinse_count": 100.0,
+          "soak": 99.97,
+          "soak_duration": 99.03,
+          "soak_source": 99.93,
+          "soil_level": 94.83,
+          "soil_level_source": 95.63,
+          "spin_speed": 99.8,
+          "spin_speed_constraint": 99.9,
+          "spin_speed_source": 99.97,
+          "stain_type": 99.9,
+          "stain_type_source": 100.0,
+          "temperature": 99.8,
+          "temperature_constraint": 100.0,
+          "temperature_source": 99.87,
+          "wash_duration": 99.6,
+          "wash_duration_source": 99.97,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 89.3,
+        "agree_with_fp32_intent": 98.67
+      },
+      "pipeline": {
+        "em": 81.93,
+        "em_excl_constraints": 82.43,
+        "intent_accuracy": 97.0,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 415,
+          "ACCEPTED": 2585
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 23,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 43,
+          "exact": 34,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 18,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 3,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 4,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 6,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 11,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 10.21,
+          "p95_ms": 13.2
+        },
+        "threads_8": {
+          "median_ms": 23.45,
+          "p95_ms": 26.98
+        }
+      }
+    },
+    "int8_static": {
+      "packed_bytes": 11343334,
+      "packed_mb": 11.34,
+      "file_mb": 11.41,
+      "compression_vs_fp32": 3.96,
+      "model": {
+        "strict_em": 84.0,
+        "em_excl_constraints": 84.83,
+        "intent_accuracy": 96.93,
+        "intent_macro_f1": 0.8947,
+        "constraint_rows_correct": "622/684",
+        "mean_head_accuracy": 99.016,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 94.37,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.57,
+          "dry_source": 99.93,
+          "intent": 96.93,
+          "load_type": 99.57,
+          "load_type_source": 99.67,
+          "options": 98.83,
+          "program_concept": 97.63,
+          "program_source": 94.87,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 99.03,
+          "soak_source": 99.93,
+          "soil_level": 94.67,
+          "soil_level_source": 95.63,
+          "spin_speed": 99.83,
+          "spin_speed_constraint": 99.97,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.93,
+          "stain_type_source": 100.0,
+          "temperature": 99.8,
+          "temperature_constraint": 100.0,
+          "temperature_source": 99.83,
+          "wash_duration": 99.6,
+          "wash_duration_source": 99.97,
+          "water_level": 99.97,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 90.27,
+        "agree_with_fp32_intent": 98.63
+      },
+      "pipeline": {
+        "em": 82.83,
+        "em_excl_constraints": 83.33,
+        "intent_accuracy": 97.03,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 420,
+          "ACCEPTED": 2580
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 43,
+          "exact": 34,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 17,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 3,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 4,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "USER",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 6,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 11,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 14,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 14.62,
+          "p95_ms": 22.7
+        },
+        "threads_8": {
+          "median_ms": 21.76,
+          "p95_ms": 60.52
+        }
+      }
+    },
+    "int8_static_a16": {
+      "packed_bytes": 11343334,
+      "packed_mb": 11.34,
+      "file_mb": 11.41,
+      "compression_vs_fp32": 3.96,
+      "model": {
+        "strict_em": 84.43,
+        "em_excl_constraints": 85.4,
+        "intent_accuracy": 97.13,
+        "intent_macro_f1": 0.9063,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 99.035,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 99.97,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 92.73,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.4,
+          "dry_source": 99.93,
+          "intent": 97.13,
+          "load_type": 99.57,
+          "load_type_source": 99.4,
+          "options": 99.17,
+          "program_concept": 99.07,
+          "program_source": 96.1,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.8,
+          "soak_source": 100.0,
+          "soil_level": 93.63,
+          "soil_level_source": 95.67,
+          "spin_speed": 99.97,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.97,
+          "stain_type_source": 100.0,
+          "temperature": 99.97,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.7,
+          "wash_duration_source": 100.0,
+          "water_level": 99.97,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 97.73,
+        "agree_with_fp32_intent": 99.4
+      },
+      "pipeline": {
+        "em": 83.47,
+        "em_excl_constraints": 84.1,
+        "intent_accuracy": 97.2,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 420,
+          "ACCEPTED": 2580
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 21,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 10,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "spin_speed_constraint": "NOT_LOW",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 9.5,
+          "p95_ms": 15.17
+        },
+        "threads_8": {
+          "median_ms": 16.69,
+          "p95_ms": 20.24
+        }
+      }
+    },
+    "int8_static_a16_emb4": {
+      "packed_bytes": 7805230,
+      "packed_mb": 7.81,
+      "file_mb": 7.87,
+      "compression_vs_fp32": 5.75,
+      "model": {
+        "strict_em": 83.4,
+        "em_excl_constraints": 84.17,
+        "intent_accuracy": 96.1,
+        "intent_macro_f1": 0.8849,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 98.941,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 99.87,
+          "constraint::fabric_care_priority": 99.97,
+          "constraint::time_priority": 92.7,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.37,
+          "dry_source": 99.9,
+          "intent": 96.1,
+          "load_type": 99.57,
+          "load_type_source": 99.53,
+          "options": 99.17,
+          "program_concept": 98.67,
+          "program_source": 95.4,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.8,
+          "soak_source": 100.0,
+          "soil_level": 93.4,
+          "soil_level_source": 95.5,
+          "spin_speed": 99.83,
+          "spin_speed_constraint": 99.9,
+          "spin_speed_source": 100.0,
+          "stain_type": 99.87,
+          "stain_type_source": 100.0,
+          "temperature": 99.93,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.8,
+          "wash_duration_source": 99.97,
+          "water_level": 100.0,
+          "water_level_source": 99.97
+        },
+        "agree_with_fp32_all_heads": 95.53,
+        "agree_with_fp32_intent": 98.5
+      },
+      "pipeline": {
+        "em": 82.57,
+        "em_excl_constraints": 83.07,
+        "intent_accuracy": 96.17,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 435,
+          "ACCEPTED": 2565
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 20,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 1,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "RESUME"
+              }
+            }
+          },
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 10,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "spin_speed_constraint": "NOT_LOW",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 8.79,
+          "p95_ms": 11.04
+        },
+        "threads_8": {
+          "median_ms": 15.17,
+          "p95_ms": 17.06
+        }
+      }
+    },
+    "int4_w": {
+      "packed_bytes": 5740902,
+      "packed_mb": 5.74,
+      "file_mb": 5.8,
+      "compression_vs_fp32": 7.82,
+      "model": {
+        "strict_em": 74.5,
+        "em_excl_constraints": 75.13,
+        "intent_accuracy": 96.1,
+        "intent_macro_f1": 0.8801,
+        "constraint_rows_correct": "589/684",
+        "mean_head_accuracy": 98.396,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 98.53,
+          "constraint::fabric_care_priority": 99.93,
+          "constraint::time_priority": 93.63,
+          "disabled_options": 99.83,
+          "dry": 99.93,
+          "dry_duration": 99.23,
+          "dry_source": 99.87,
+          "intent": 96.1,
+          "load_type": 98.83,
+          "load_type_source": 99.03,
+          "options": 98.0,
+          "program_concept": 96.4,
+          "program_source": 88.03,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.97,
+          "soak_source": 99.9,
+          "soil_level": 93.33,
+          "soil_level_source": 95.63,
+          "spin_speed": 97.83,
+          "spin_speed_constraint": 99.93,
+          "spin_speed_source": 99.97,
+          "stain_type": 99.87,
+          "stain_type_source": 100.0,
+          "temperature": 99.3,
+          "temperature_constraint": 100.0,
+          "temperature_source": 99.43,
+          "wash_duration": 99.23,
+          "wash_duration_source": 100.0,
+          "water_level": 99.77,
+          "water_level_source": 99.73
+        },
+        "agree_with_fp32_all_heads": 80.0,
+        "agree_with_fp32_intent": 97.67
+      },
+      "pipeline": {
+        "em": 73.93,
+        "em_excl_constraints": 74.57,
+        "intent_accuracy": 96.13,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 455,
+          "ACCEPTED": 2545
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 14,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 3,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 4,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 6,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 10,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "DISABLE_OPTION",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 11,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 12,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 14,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "USER",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 15,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 5.8,
+          "p95_ms": 7.86
+        },
+        "threads_8": {
+          "median_ms": 7.83,
+          "p95_ms": 9.02
+        }
+      }
+    },
+    "int4_g32": {
+      "packed_bytes": 6359812,
+      "packed_mb": 6.36,
+      "file_mb": 6.42,
+      "compression_vs_fp32": 7.06,
+      "model": {
+        "strict_em": 80.47,
+        "em_excl_constraints": 81.4,
+        "intent_accuracy": 95.73,
+        "intent_macro_f1": 0.8626,
+        "constraint_rows_correct": "611/684",
+        "mean_head_accuracy": 98.811,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 99.97,
+          "constraint::time_priority": 92.4,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.33,
+          "dry_source": 99.93,
+          "intent": 95.73,
+          "load_type": 99.17,
+          "load_type_source": 99.07,
+          "options": 98.2,
+          "program_concept": 98.4,
+          "program_source": 94.5,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.7,
+          "soak_source": 99.93,
+          "soil_level": 93.33,
+          "soil_level_source": 95.3,
+          "spin_speed": 99.87,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 99.97,
+          "stain_type": 99.93,
+          "stain_type_source": 100.0,
+          "temperature": 99.83,
+          "temperature_constraint": 100.0,
+          "temperature_source": 99.97,
+          "wash_duration": 99.63,
+          "wash_duration_source": 100.0,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 90.97,
+        "agree_with_fp32_intent": 97.97
+      },
+      "pipeline": {
+        "em": 80.13,
+        "em_excl_constraints": 80.7,
+        "intent_accuracy": 95.8,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 442,
+          "ACCEPTED": 2558
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 20,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 6,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 11,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 14,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "COLD",
+                "spin_speed": "LOW",
+                "program_concept": "WOOL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "USER",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 5.6,
+          "p95_ms": 7.84
+        },
+        "threads_8": {
+          "median_ms": 7.79,
+          "p95_ms": 8.9
+        }
+      }
+    },
+    "int4_mixed": {
+      "packed_bytes": 9919462,
+      "packed_mb": 9.92,
+      "file_mb": 9.98,
+      "compression_vs_fp32": 4.52,
+      "model": {
+        "strict_em": 82.67,
+        "em_excl_constraints": 83.67,
+        "intent_accuracy": 96.67,
+        "intent_macro_f1": 0.8788,
+        "constraint_rows_correct": "612/684",
+        "mean_head_accuracy": 98.942,
+        "per_head_accuracy": {
+          "constraint::cleaning_priority": 100.0,
+          "constraint::fabric_care_priority": 100.0,
+          "constraint::time_priority": 92.4,
+          "disabled_options": 100.0,
+          "dry": 99.97,
+          "dry_duration": 99.47,
+          "dry_source": 99.93,
+          "intent": 96.67,
+          "load_type": 99.23,
+          "load_type_source": 98.93,
+          "options": 98.53,
+          "program_concept": 98.87,
+          "program_source": 96.2,
+          "rinse_count": 100.0,
+          "soak": 100.0,
+          "soak_duration": 98.73,
+          "soak_source": 99.93,
+          "soil_level": 93.43,
+          "soil_level_source": 95.43,
+          "spin_speed": 99.9,
+          "spin_speed_constraint": 100.0,
+          "spin_speed_source": 99.97,
+          "stain_type": 99.97,
+          "stain_type_source": 100.0,
+          "temperature": 99.97,
+          "temperature_constraint": 100.0,
+          "temperature_source": 100.0,
+          "wash_duration": 99.67,
+          "wash_duration_source": 100.0,
+          "water_level": 100.0,
+          "water_level_source": 100.0
+        },
+        "agree_with_fp32_all_heads": 92.87,
+        "agree_with_fp32_intent": 98.4
+      },
+      "pipeline": {
+        "em": 82.03,
+        "em_excl_constraints": 82.63,
+        "intent_accuracy": 96.7,
+        "gate_status_counts": {
+          "HELD_FOR_CLARIFICATION": 425,
+          "ACCEPTED": 2575
+        }
+      },
+      "audits": {
+        "audit_cases.json": {
+          "n": 28,
+          "intent": 28,
+          "gate": 28,
+          "exact": 24,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        },
+        "adversarial_cases_v2.json": {
+          "n": 44,
+          "intent": 43,
+          "gate": 44,
+          "exact": 35,
+          "unsafe_actuations": 0,
+          "unsafe_approvals": 0
+        }
+      },
+      "user_inputs": {
+        "same_gate_status_as_fp32": 24,
+        "same_dispatch_as_fp32": 19,
+        "n": 24,
+        "accepted": 13,
+        "differences": [
+          {
+            "id": 3,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": "WARM",
+                "program_concept": "NORMAL",
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 5,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "soak_duration": 15,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "soak": true,
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          },
+          {
+            "id": 6,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "REQUEST_CLARIFICATION",
+              "dispatched": {
+                "intent": "START_CYCLE",
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 11,
+            "fp32": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "LIGHT",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            },
+            "variant": {
+              "status": "ACCEPTED",
+              "action": "EXECUTE_CYCLE",
+              "dispatched": {
+                "temperature": 60,
+                "intent": "START_CYCLE",
+                "constraints": {
+                  "cleaning_priority": "HIGH",
+                  "time_priority": "HIGH"
+                },
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level": "HEAVY",
+                "soil_level_source": "INFERRED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "USER",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "id": 18,
+            "fp32": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "USER",
+                "soak_source": "USER"
+              }
+            },
+            "variant": {
+              "status": "HELD_FOR_CLARIFICATION",
+              "action": "HOLD_MULTISTEP",
+              "dispatched": {
+                "intent": "SET_SOAK",
+                "soak": true,
+                "options": [
+                  "SOAK"
+                ],
+                "dry_source": "UNSPECIFIED",
+                "load_type_source": "UNSPECIFIED",
+                "soil_level_source": "UNSPECIFIED",
+                "stain_type_source": "UNSPECIFIED",
+                "program_source": "UNSPECIFIED",
+                "temperature_source": "UNSPECIFIED",
+                "spin_speed_source": "UNSPECIFIED",
+                "water_level_source": "UNSPECIFIED",
+                "wash_duration_source": "UNSPECIFIED",
+                "soak_source": "USER"
+              }
+            }
+          }
+        ]
+      },
+      "latency_cpu_batch1": {
+        "threads_1": {
+          "median_ms": 5.4,
+          "p95_ms": 7.37
+        },
+        "threads_8": {
+          "median_ms": 7.22,
+          "p95_ms": 8.24
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "FP32": {
+  "size_mb": 44.83,
+  "validation": {
+   "exact_match": "3666/3939",
+   "pct": 93.07
+  },
+  "test": {
+   "exact_match": "3648/3946",
+   "pct": 92.45
+  },
+  "real_wording": {
+   "exact_match": "147/170",
+   "pct": 86.47
+  },
+  "fresh": {
+   "exact_match": "94/130",
+   "pct": 72.3,
+   "unsafe_of_200": 1
+  },
+  "cpu_latency_ms_batch1": 1.58
+ },
+ "INT8_A16": {
+  "size_mb": 11.67,
+  "validation": {
+   "exact_match": "3654/3939",
+   "pct": 92.76
+  },
+  "test": {
+   "exact_match": "3664/3946",
+   "pct": 92.85
+  },
+  "real_wording": {
+   "exact_match": "146/170",
+   "pct": 85.88
+  },
+  "fresh": {
+   "exact_match": "95/130",
+   "pct": 73.1,
+   "unsafe_of_200": 1
+  },
+  "cpu_latency_ms_batch1": 22.44,
+  "identical_commands_vs_first_model": "8013/8255"
+ }
+}
