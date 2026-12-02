@@ -1,0 +1,20 @@
+{
+ "host": "havellspi",
+ "machine": "aarch64",
+ "check": {
+  "bert_mini": {
+   "exact_match": "95/130",
+   "pct": 73.1,
+   "unsafe_of_200": 1,
+   "latency_ms_median": 10.9,
+   "latency_ms_p95": 11.6
+  },
+  "student": {
+   "exact_match": "85/130",
+   "pct": 65.4,
+   "unsafe_of_200": 2,
+   "latency_ms_median": 1046.3,
+   "latency_ms_p95": 2534.9
+  }
+ }
+}
