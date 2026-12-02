@@ -40,8 +40,8 @@ setting the model did not produce; it only accepts, suppresses, holds or rejects
 ### Head-to-head on fresh team-written sentences
 
 200 sentences written by the team and never used for training or tuning; 130 have gold labels and all 200
-have "motor OK / heater OK" safety flags. Every model goes through the same decision layer. Whole-command
-exact match: all 40 fields, or the rejection, must be right.
+have "motor OK / heater OK" safety flags. Safety is counted after the decision layer. Whole-command exact
+match: all 40 fields, or the rejection, must be right.
 
 | Approach / model | Weights | Exact match (130) | Intent | Rejections caught | Unsafe motor starts (200) |
 | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,9 @@ exact match: all 40 fields, or the rejection, must be right.
 | 1 · TinyStories student (FP32, frozen) | 78.8 MB FP32 | 48.5% (63) | 65.4% | 28/39 | 8 |
 | 1 · TinyStories student, fine-tuned on paraphrases (FP32) | 78.8 MB FP32 | 65.4% (85) | — | — | not yet scored |
 
-Approach 2 figures are from its own evaluation (seed 42, current gate). Approach 1 was scored with
+Approach 2 figures are from its own evaluation (seed 42, current gate). The frozen approach 1 student was
+scored through the previous gate version; the fine-tuned student's exact match comes from its training run
+and its safety has not been scored yet. Scoring script:
 [`evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py`](evaluation/scripts/evaluate_on_teammate_fresh_set_20261202.py);
 per-request predictions are in [`evaluation/results/`](evaluation/results/).
 
