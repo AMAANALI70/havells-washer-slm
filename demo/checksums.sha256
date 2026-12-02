@@ -1,0 +1,2 @@
+37e2d018ee4d2d35ce9388d3efa05d94cd97cf17c25b4f9443f2f6eeae8eb356 *models/bert_mini/washer_bert_v10_5_int8_a16.onnx
+a42283630684a0b7369e5fe141f24477afaa3aac5cb925551a8c8bb32e3e1bf9 *models/student/model.safetensors
