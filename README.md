@@ -10,9 +10,7 @@ accuracy on the S3 are the next milestone; no washer model has been measured on 
 
 ## Pipeline (shared by every approach)
 
-<p align="center">
-  <img src="docs/diagrams/shared_pipeline.svg" alt="Pipeline shared by every approach: request text, WordPiece or BPE tokenizer, the model (Approach 1 TinyStories student distilled from a Qwen3-4B teacher, or Approach 2 BERT-mini with 39 heads) which interprets intent, programme, load, soil, temperature, spin, water, timings and options, the canonical v10 command or reject defined by schema/, the decision layer (device profile, machine state, ordered rules) which decides ACCEPTED with motor and heater permission or HELD/REJECTED, then the machine-specific command to the controller" width="100%" />
-</p>
+![Pipeline shared by every approach: request text, WordPiece or BPE tokenizer, the model (Approach 1 TinyStories student distilled from a Qwen3-4B teacher, or Approach 2 BERT-mini with 39 heads) which interprets intent, programme, load, soil, temperature, spin, water, timings and options, the canonical v10 command or reject defined by schema/, the decision layer (device profile, machine state, ordered rules) which decides ACCEPTED with motor and heater permission or HELD/REJECTED, then the machine-specific command to the controller](docs/diagrams/shared_pipeline.png)
 
 Architecture rationale: [`docs/architecture.md`](docs/architecture.md). The decision layer never adds a
 setting the model did not produce; it only accepts, suppresses, holds or rejects (rule list at the top of
@@ -112,13 +110,9 @@ causal student writes the command on the device. Details, scripts and results: [
 
 ### Architecture
 
-<p align="center">
-  <img src="approach1_distilled_student/docs/diagrams/approach1_architecture.svg" alt="Approach 1 end-to-end system: a Qwen3-4B teacher fine-tuned on the washer schema distils a TinyStories student offline (teacher answers and token probabilities, then a paraphrase fine-tune); on the device the student writes compact command JSON token by token under schema-constrained decoding, which is parsed into the 40-field command and passed to the shared decision layer" width="100%" />
-</p>
+![Approach 1 end-to-end system: a Qwen3-4B teacher fine-tuned on the washer schema distils a TinyStories student offline (teacher answers and token probabilities, then a paraphrase fine-tune); on the device the student writes compact command JSON token by token under schema-constrained decoding, which is parsed into the 40-field command and passed to the shared decision layer](approach1_distilled_student/docs/diagrams/approach1_architecture.png)
 
-<p align="center">
-  <img src="approach1_distilled_student/docs/diagrams/approach1_model_pipeline.svg" alt="Inside the Approach 1 student: prompt and GPT-2 BPE tokenizer, token and position embeddings, 8 GPT-Neo decoder blocks with causal attention and MLP, tied LM head over 50,257 tokens, schema-constrained greedy decoding, and parsing of the compact JSON into the 40-field command" width="100%" />
-</p>
+![Inside the Approach 1 student: prompt and GPT-2 BPE tokenizer, token and position embeddings, 8 GPT-Neo decoder blocks with causal attention and MLP, tied LM head over 50,257 tokens, schema-constrained greedy decoding, and parsing of the compact JSON into the 40-field command](approach1_distilled_student/docs/diagrams/approach1_model_pipeline.png)
 
 | Component | Specification |
 | --- | --- |
@@ -147,13 +141,9 @@ Full snapshot with code, models (ONNX, Git LFS), diagrams, Studio and the feasib
 
 ### Architecture
 
-<p align="center">
-  <img src="approach2_bert_mini_v10/docs/diagrams/approach2_architecture.svg" alt="Approach 2 end-to-end architecture: tokenizer, BERT-mini encoder with 39 heads, decoder, then grounding, request checks and the v10 safety gate producing an accepted command or a held/rejected request" width="100%" />
-</p>
+![Approach 2 end-to-end architecture: tokenizer, BERT-mini encoder with 39 heads, decoder, then grounding, request checks and the v10 safety gate producing an accepted command or a held/rejected request](approach2_bert_mini_v10/docs/diagrams/approach2_architecture.png)
 
-<p align="center">
-  <img src="approach2_bert_mini_v10/docs/diagrams/model_pipeline.svg" alt="Inside the BERT-mini V10.5 model: WordPiece tokenizer, embeddings, 4 encoder layers with multi-head self-attention and feed-forward network, 36 softmax and 3 sigmoid heads, decoder with REJECT check and normalise_command" width="100%" />
-</p>
+![Inside the BERT-mini V10.5 model: WordPiece tokenizer, embeddings, 4 encoder layers with multi-head self-attention and feed-forward network, 36 softmax and 3 sigmoid heads, decoder with REJECT check and normalise_command](approach2_bert_mini_v10/docs/diagrams/model_pipeline.png)
 
 | Component | Specification |
 | --- | --- |

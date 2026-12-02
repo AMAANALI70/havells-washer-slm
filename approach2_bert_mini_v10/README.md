@@ -4,9 +4,7 @@ This directory is a self-contained snapshot of Approach 2, taken from [AMAANALI7
 
 A BERT-mini encoder reads an everyday washer request and outputs a structured **40-field v10 command** or `{"reject": true}`. A **deterministic safety gate** then decides what the machine may do: accept, hold for clarification or reject. The gate derives motor and heater permission itself. The model only interprets; it never authorises actuation.
 
-<p align="center">
-  <img src="docs/diagrams/approach2_architecture.svg" alt="Approach 2 end-to-end architecture" width="100%" />
-</p>
+![Approach 2 end-to-end architecture](docs/diagrams/approach2_architecture.png)
 
 ## Inside the model (text → 40-field command)
 
@@ -19,9 +17,7 @@ A BERT-mini encoder reads an everyday washer request and outputs a structured **
 | Decoder | Argmax for softmax heads, p ≥ 0.5 for multi-label heads. If intent is REJECT the output is `{"reject": true}`; otherwise `normalise_command` builds the 40-field command |
 | Size | 11.18 M parameters. FP32 is 44.8 MB; INT8+INT16 is 11.7 MB as an ONNX file (11.3 MB packed) |
 
-<p align="center">
-  <img src="docs/diagrams/model_pipeline.svg" alt="Detailed BERT-mini V10.5 pipeline from tokenizer to decoder" width="100%" />
-</p>
+![Detailed BERT-mini V10.5 pipeline from tokenizer to decoder](docs/diagrams/model_pipeline.png)
 
 ## Results (V10.5, seed 42)
 
