@@ -63,6 +63,42 @@ was built in parallel. With verified Qwen paraphrases it reached 94.8% on the sy
 the fresh set with 4 unsafe motor starts, against BERT-mini's 73.1% with 1 unsafe start at 11.3 MB. BERT-mini
 is retained; the BERT-small work remains in the repository history (`git log -- approach3_bert_small_int4`).
 
+## Approach 1: distilled TinyStories generator (simran-kalkeri)
+
+Teacher–student knowledge distillation. A fine-tuned Qwen3-4B teacher runs offline only; a 19.7M-parameter
+causal student writes the command on the device. Details, scripts and results: [`approach1_distilled_student/`](approach1_distilled_student/README.md).
+
+### Architecture
+
+<p align="center">
+  <img src="approach1_distilled_student/docs/diagrams/approach1_architecture.svg" alt="Approach 1 end-to-end system: a Qwen3-4B teacher fine-tuned on the washer schema distils a TinyStories student offline (teacher answers and token probabilities, then a paraphrase fine-tune); on the device the student writes compact command JSON token by token under schema-constrained decoding, which is parsed into the 40-field command and passed to the shared decision layer" width="100%" />
+</p>
+
+<p align="center">
+  <img src="approach1_distilled_student/docs/diagrams/approach1_model_pipeline.svg" alt="Inside the Approach 1 student: prompt and GPT-2 BPE tokenizer, token and position embeddings, 8 GPT-Neo decoder blocks with causal attention and MLP, tied LM head over 50,257 tokens, schema-constrained greedy decoding, and parsing of the compact JSON into the 40-field command" width="100%" />
+</p>
+
+| Component | Specification |
+| --- | --- |
+| Teacher (offline) | Qwen3-4B-Instruct fine-tuned on the washer schema: 96.1% exact match on the original suite |
+| Distillation | The student learns the teacher's answers (sequence level) plus the teacher's token probabilities, on the 19,200-draw teacher corpus |
+| Fine-tune | v10 TRAIN plus 7,967 teacher-verified paraphrases; 2 epochs, next-token loss on the command only |
+| Student | TinyStories-Instruct (GPT-Neo): 8 decoder blocks, 16 heads, hidden 256, feed-forward 1024, alternating global and local attention; 19,702,528 parameters (78.8 MB FP32) |
+| Input / output | Prompt `Request: …\nCommand:`, GPT-2 BPE tokenizer (50,257 tokens); output is compact command JSON (short keys), parsed into the 40-field v10 command or `{"reject": true}` |
+| Decoding | Schema-constrained greedy: only tokens that keep a valid command prefix; the command can finish only if the contract validator passes. About 50–80 model steps per command |
+
+Key results (fine-tuned + constrained decoding):
+
+| Set | Result |
+| --- | --- |
+| v10 test | 92.1% |
+| Fresh team-written set | 65.4% |
+| Rejections caught on the fresh set | 34/39 |
+| Unsafe motor starts | 2 of 200 |
+| Invalid outputs on the fresh set | 0 |
+
+Full tables: [`approach1_distilled_student/README.md`](approach1_distilled_student/README.md).
+
 ## Approach 2: BERT-mini V10.5 + deterministic safety gate (AMAANALI70)
 
 Full snapshot with code, models (ONNX, Git LFS), diagrams, Studio and the feasibility firmware: [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md).
