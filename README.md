@@ -25,30 +25,39 @@ setting the model did not produce; it only accepts, suppresses, holds or rejects
 | 1 | **Distilled generator** | TinyStories causal LM (19.7M params) distilled from a fine-tuned Qwen3-4B teacher; writes compact command JSON | [simran-kalkeri](https://github.com/simran-kalkeri) | [`approach1_distilled_student/`](approach1_distilled_student/README.md) |
 | 2 | **BERT-mini + safety gate** | BERT-mini encoder (11.2M params) with 39 structured heads, INT8+INT16 (11.3 MB) | [AMAANALI70](https://github.com/AMAANALI70) | [`approach2_bert_mini_v10/`](approach2_bert_mini_v10/README.md) |
 
-### Best of each approach, side by side
+### Best of each approach, side by side (INT8, on a Raspberry Pi 5)
 
-The strongest model from each approach. Fresh-set numbers are on the 200 team-written sentences (130 with gold
-labels) after the decision layer; Raspberry Pi numbers are from the same Pi 5 session (details below).
+The strongest model from each approach, both in INT8, measured with the same script on the same Raspberry Pi 5
+(4 GB, CPU only). Fresh-set numbers use the 200 team-written sentences (130 with gold labels) after the decision
+layer; the synthetic test is the frozen v10 test split. Latency is per request after warm-up.
 
 | | Approach 1 · distillation | Approach 2 · BERT encoder |
 | --- | --- | --- |
-| Best model | TinyStories student, fine-tuned on v10 + verified Qwen paraphrases, constrained decoding | BERT-mini V10.5, INT8+INT16 ONNX |
+| Model | TinyStories student, fine-tuned on v10 + verified Qwen paraphrases, constrained decoding | BERT-mini V10.5 |
+| INT8 format | PyTorch dynamic INT8 linear layers + INT8 embedding tables (no retraining) | ONNX, INT8 weights + INT16 activations |
 | How it learns | Distilled from a fine-tuned Qwen3-4B teacher, then fine-tuned on v10 TRAIN + 8,554 paraphrases | Supervised on v10 TRAIN gold labels + everyday-wording, negation, correction and REJECT examples |
 | How it answers | Writes the command JSON token by token, restricted to valid schema values | One pass; 39 heads fill all fields at once |
 | Parameters | 19.7M | **11.2M** |
-| Weights | 78.8 MB FP32 · 73.1 MB dynamic INT8 | **11.7 MB** |
-| Synthetic v10 test (3,946) | 92.1% (3,635) | **92.9%** (3,664) |
-| Fresh set exact match (130) | 65.4% (85) · INT8: 66.9% (87) | **73.1%** (95) |
-| Fresh set intent | 83.8% | 83.8% |
-| Out-of-scope requests rejected (39) | **34** | 27 |
+| Weights in memory | 33.1 MB | **11.7 MB** |
+| Synthetic v10 test exact (3,946) | 92.1% (3,634) | **93.0%** (3,668) |
+| Synthetic v10 test intent | 94.4% | **94.8%** |
+| Synthetic v10 test rejections (343) | **326** | 288 |
+| Fresh set exact match (130) | 67.7% (88) | **73.1%** (95) |
+| Fresh set intent | **84.6%** | 83.1% |
+| Fresh set out-of-scope requests rejected (39) | **34** | 27 |
 | Unsafe motor starts (200) | 2 | **1** |
-| Invalid outputs | 0 (constrained decoding) | 0 (fixed heads) |
-| Pi 5 median latency per request | 1,046 ms FP32 · 518 ms INT8 | **10.8 ms** |
-| Pi 5 peak process memory | 577 MB FP32 · 596 MB INT8 | **367 MB** |
+| Missed starts (of 55 that should start) | 16 | **12** |
+| Invalid outputs | 0 | 0 |
+| Pi 5 median latency (fresh set / v10 test) | 524 ms / 687 ms | **10.8 ms / 11.1 ms** |
+| Pi 5 p95 latency (fresh set) | 1,241 ms | **11.2 ms** |
+| Pi 5 peak process memory | 593 MB | **367 MB** |
 
-BERT-mini is ahead on whole-command accuracy, safety, size and speed (about 50× faster than the INT8 student on
-the Pi). The distilled student catches more requests the washer cannot do (34 vs 27 of 39 rejections). The
-student's synthetic-test figure is FP32; the INT8 student was scored on the fresh set only.
+BERT-mini is ahead on whole-command accuracy, safety, size and speed: about 50–60× faster than the INT8 student on
+the Pi. The distilled student rejects more requests the washer cannot do (34 vs 27 of 39 fresh, 326 vs 288 of 343
+synthetic) and gets the intent right slightly more often on fresh wording. Quantizing the student cost no accuracy
+(FP32: 3,635 synthetic, 85 fresh). Peak memory is the whole Python process, mostly libraries; for the student it
+also includes loading the FP32 checkpoint before quantizing. BERT-mini's fresh-set intent is 83.1% in this
+measurement (83.8% in its own evaluation below).
 
 ### Head-to-head on fresh team-written sentences
 
@@ -88,10 +97,13 @@ after warm-up; memory is the peak of the whole Python process including the libr
 | 2 · BERT-mini V10.5, INT8+INT16 ONNX | 11.7 MB | **73.1%** (95) | **1** | **10.8 ms** | 11.2 ms | 367 MB |
 | 1 · TinyStories student, fine-tuned + constrained decoding, FP32 | 78.8 MB | 65.4% (85) | 2 | 1,046 ms | 2,563 ms | 577 MB |
 | 1 · same student, dynamic INT8 (all linear layers; embeddings FP32) | 73.1 MB | 66.9% (87) | 2 | 518 ms | 1,200 ms | 596 MB |
+| 1 · same student, fully INT8 (linear layers + embedding tables) | 33.1 MB | 67.7% (88) | 2 | 524 ms | 1,241 ms | 593 MB |
 
-The INT8 student is quantized at load with PyTorch dynamic quantization (qnnpack engine, no retraining). It halves
-latency and gives the same command as FP32 on 29 of the 30 hand-written requests, but the file barely shrinks
-because the embedding table (≈ 13M of the 19.7M parameters) stays FP32. Details, per-request outputs and software
+The INT8 students are quantized at load with PyTorch dynamic quantization (qnnpack engine, no retraining). INT8
+halves latency and gives the same command as FP32 on 29 of the 30 hand-written requests. Quantizing only the linear
+layers barely shrinks the weights because the embedding table (≈ 13M of the 19.7M parameters) stays FP32; the fully
+INT8 version also stores the embedding tables in INT8 (33.1 MB; the token table is held twice, once for lookup and
+once packed in the output layer). Details, per-request outputs and software
 versions: [`evaluation/results/raspberry_pi_5_20261202/`](evaluation/results/raspberry_pi_5_20261202/README.md).
 
 ## Approach 1: distilled TinyStories generator 

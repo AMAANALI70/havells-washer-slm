@@ -38,6 +38,24 @@ the same command as FP32 on 29/30 (the exception, "Run a rinse cycle twice, but 
 by the gate either way). The weights barely shrink because the 12.9M-parameter embedding table stays FP32 (and the
 quantized LM head keeps its own INT8 copy). Peak memory is the whole Python process, mostly libraries.
 
+## Fully INT8 student (third run, same day)
+
+The token-embedding table reuses the LM head's INT8 values and scale (the two are one tied matrix); position
+embeddings are INT8 with per-row scales; rows are dequantized on lookup. Linear layers as in the second run.
+Run in one session with BERT-mini (`fresh_int8full_pi.json`, per-request predictions included).
+
+| Model | Weights in memory | Fresh exact (130) | Intent | Rejections (39) | Unsafe motor (200) | Missed starts (55) | Median / p95 latency | Peak memory |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| BERT-mini V10.5 INT8+INT16 | 11.7 MB | 95 (73.1%) | 83.1% | 27 | 1 | 12 | 10.8 / 11.2 ms | 367 MB |
+| Student INT8, linear layers only | 73.0 MB | 87 (66.9%) | 84.6% | 34 | 2 | 16 | 532 / 1,186 ms | — |
+| Student fully INT8 | 33.1 MB | 88 (67.7%) | 84.6% | 34 | 2 | 16 | 524 / 1,241 ms | 593 MB |
+
+Synthetic v10 test (3,946 rows, `v10test_int8full_pi_summary.json`): BERT-mini 3,668 (93.0%), intent 94.8%,
+rejections 288/343, median 11.1 ms; fully INT8 student 3,634 (92.1%), intent 94.4%, rejections 326/343, median
+687 ms (FP32 student: 3,635). BERT-mini's 3,668 differs from its own ONNX evaluation (3,664) by 4 rows, likely the
+onnxruntime version. 30 requests (`user30_int8full_pi.*`): median BERT-mini 12 ms, fully INT8 student 617 ms.
+Peak memory includes loading the FP32 checkpoint before quantizing. No washer hardware was connected.
+
 ## Files
 
 | File | Contents |
@@ -47,3 +65,6 @@ quantized LM head keeps its own INT8 copy). Peak memory is the whole Python proc
 | `user30_pi.txt` | The same, as readable console output |
 | `check_int8_pi.json` | Fresh-set summary, all three models in one session |
 | `user30_int8_pi.json` / `user30_int8_pi.txt` | The 30 requests with all three models |
+| `fresh_int8full_pi.json` | Fresh set, BERT-mini + both INT8 students, summary and per-request predictions |
+| `v10test_int8full_pi_summary.json` | Synthetic v10 test summary, BERT-mini + fully INT8 student |
+| `user30_int8full_pi.json` / `user30_int8full_pi.txt` | The 30 requests, BERT-mini + fully INT8 student |
