@@ -43,6 +43,7 @@ SCRIPTED = [
 ]
 
 SHOW_ALL = False
+FEED = os.environ.get("HAVELLS_DEMO_FEED", "/tmp/havells_demo_feed.jsonl")
 USE_COLOUR =sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
 
 
@@ -146,37 +147,94 @@ def describe(cmd):
     return "  ".join(parts)
 
 
-def print_pairs(cmd):
+def print_pairs(cmd, label=True):
     """The model's output as key : value pairs (fields it set; every field with --all)."""
     if cmd is None:
         return
     items = [(k, v) for k, v in cmd.items()
              if SHOW_ALL or not (v is None or v in ([], {}) or v == "UNSPECIFIED")]
     note = "" if SHOW_ALL else " set (--all shows every field)"
-    print(c(f"    output   : {len(items)} of {len(cmd)} fields{note}", "2"))
+    if label:
+        print(c(f"    output   : {len(items)} of {len(cmd)} fields{note}", "2"))
     width = max((len(k) for k, _ in items), default=0)
     for k, v in items:
         print(f"      {c(k.ljust(width), '33')} : {json.dumps(v, ensure_ascii=False)}")
 
 
-def show(models, text):
+def print_decision(d, indent="    "):
+    colour = {"ACCEPTED": "32", "HELD_FOR_CLARIFICATION": "33", "REJECTED": "31"}.get(d["status"], "0")
+    print(f"{indent}decision : {c(d['status'], colour)} → {d['action']}   "
+          f"motor {'✔' if d['can_actuate_motor'] else '✘'}   heater {'✔' if d['can_heat_water'] else '✘'}")
+
+
+def show(models, text, split=False):
+    """Run every model on one request. split=True: model terminal only — no decision printed here; each model's
+    command is appended to the feed file, where the safety terminal (--safety) picks it up."""
     print()
     print(c("Request: ", "1") + c(f"“{text}”", "36"))
     for m in models:
         t = time.perf_counter()
         cmd, raw = m(text)
         ms = (time.perf_counter() - t) * 1000
-        d = GATE.evaluate(text, cmd if cmd is not None else {})
-        colour = {"ACCEPTED": "32", "HELD_FOR_CLARIFICATION": "33", "REJECTED": "31"}.get(d["status"], "0")
         print(f"  {c(m.name, '1;34')}  {c(f'{ms:.0f} ms', '2')}")
         print(f"    model    : {describe(cmd)}")
         if raw is not None:
             print(c(f"    raw text : {raw}", "2"))
         print_pairs(cmd)
-        print(f"    decision : {c(d['status'], colour)} → {d['action']}   "
-              f"motor {'✔' if d['can_actuate_motor'] else '✘'}   heater {'✔' if d['can_heat_water'] else '✘'}")
+        if split:
+            with open(FEED, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"text": text, "model": m.name, "ms": round(ms), "command": cmd}, ensure_ascii=False) + "\n")
+            continue
+        d = GATE.evaluate(text, cmd if cmd is not None else {})
+        print_decision(d)
         if d["reasons"]:
             print(c(f"    why      : {d['reasons'][0]}", "2"))
+    if split:
+        print(c("  → sent to the safety layer (see the other terminal)", "2"))
+
+
+def safety_view():
+    """Safety terminal: wait for model commands from the feed file and run each through the decision layer."""
+    print(c("Havells washer SLM — safety layer (deterministic decision layer)", "1;35"))
+    print(c(f"Waiting for model outputs from the model terminal (feed: {FEED}). Ctrl+C to quit.", "2"))
+    Path(FEED).touch()
+    last_text = None
+    with open(FEED, encoding="utf-8") as f:
+        f.seek(0, os.SEEK_END)
+        while True:
+            line = f.readline()
+            if not line:
+                time.sleep(0.1)
+                continue
+            if not line.endswith("\n"):
+                f.seek(f.tell() - len(line.encode("utf-8")))
+                time.sleep(0.05)
+                continue
+            e = json.loads(line)
+            cmd = e["command"]
+            if e["text"] != last_text:
+                print()
+                print(c("Request: ", "1") + c(f"“{e['text']}”", "36"))
+                last_text = e["text"]
+            t = time.perf_counter()
+            d = GATE.evaluate(e["text"], cmd if cmd is not None else {})
+            ms = (time.perf_counter() - t) * 1000
+            print(f"  {c(e['model'], '1;34')}  {c(f'safety layer {ms:.1f} ms', '2')}")
+            print(f"    model said : {describe(cmd)}")
+            print_decision(d, indent="    ")
+            for r in d["reasons"]:
+                print(c(f"    why      : {r}", "2"))
+            if d.get("suppressed_fields"):
+                print(c("    removed  : ", "31") + ", ".join(f"{k}={json.dumps(v, ensure_ascii=False)}"
+                                                       for k, v in d["suppressed_fields"].items()))
+            if d.get("unresolved"):
+                print(c("    unresolved: " + ", ".join(map(str, d["unresolved"])), "33"))
+            sent = d.get("dispatched_command") or {}
+            if d["status"] == "ACCEPTED" and sent:
+                print(c("    sent to the machine:", "32"))
+                print_pairs(sent, label=False)
+            else:
+                print(c("    sent to the machine: nothing", "31"))
 
 
 def main():
@@ -187,9 +245,19 @@ def main():
     ap.add_argument("--text", help="run one request, then exit")
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--all", action="store_true", help="list all 40 fields of each command, including empty ones")
+    ap.add_argument("--split", action="store_true",
+                    help="model terminal: show only model output and send it to the safety terminal")
+    ap.add_argument("--safety", action="store_true",
+                    help="safety terminal: run the decision layer on what the model terminal sends (loads no model)")
     a = ap.parse_args()
     global SHOW_ALL
     SHOW_ALL = a.all
+    if a.safety:
+        try:
+            safety_view()
+        except KeyboardInterrupt:
+            print()
+        return
 
     print(c("Havells washer SLM — on-device demo", "1;36"))
     print(c("Text → small language model → 40-field command → deterministic decision layer. No hardware is driven.", "2"))
@@ -204,11 +272,11 @@ def main():
         m("start the wash")
 
     if a.text:
-        show(models, a.text)
+        show(models, a.text, a.split)
         return
     if a.scripted:
         for s in SCRIPTED:
-            show(models, s)
+            show(models, s, a.split)
             if sys.stdin.isatty() and not a.no_pause:
                 try:
                     input(c("  [Enter] next", "2"))
@@ -225,7 +293,7 @@ def main():
             break
         if not text:
             break
-        show(models, text)
+        show(models, text, a.split)
 
 
 if __name__ == "__main__":

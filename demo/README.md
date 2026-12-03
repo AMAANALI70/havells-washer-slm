@@ -24,6 +24,19 @@ python3 havells_demo.py --scripted    # 10 prepared requests, Enter between each
 python3 havells_demo.py --all               # list all 40 fields of each command, including empty ones
 ```
 
+## Two terminals: model output and safety-layer output
+
+Open two terminals on the Pi (e.g. two SSH sessions), activate the venv in both, then:
+
+```bash
+python3 havells_demo.py --safety   # terminal 2 (start first): decision layer only, loads no model
+python3 havells_demo.py --split    # terminal 1: type requests; shows only the models' key : value output
+```
+
+Terminal 1 appends each model's command to `/tmp/havells_demo_feed.jsonl` (override with `HAVELLS_DEMO_FEED`);
+terminal 2 runs every command through the decision layer and shows the decision, the reasons, any fields it
+removed, and the command actually sent to the machine (or "nothing").
+
 ## Measured on a Raspberry Pi 5 (this script, 10 prepared requests)
 
 | | BERT-mini INT8 | TinyStories student FP32 |
