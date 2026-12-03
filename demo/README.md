@@ -1,6 +1,7 @@
 # Terminal demo — both approaches on a Raspberry Pi
 
-Type a washer request and see how each model interprets it (the 40-field v10 command) and what the
+Type a washer request and see how each model interprets it (the key : value pairs of the 40-field v10 command;
+the student also shows its raw generated text) and what the
 decision layer then allows: ACCEPTED / HELD / REJECTED, motor and heater permission. Nothing drives hardware.
 
 | Model | File | Where it comes from |
@@ -20,7 +21,7 @@ python3 havells_demo.py --model bert  # type requests; empty line or Ctrl+C quit
 python3 havells_demo.py --model student
 python3 havells_demo.py               # both models side by side
 python3 havells_demo.py --scripted    # 10 prepared requests, Enter between each
-python3 havells_demo.py --model bert --json   # also print every field of the command
+python3 havells_demo.py --all               # list all 40 fields of each command, including empty ones
 ```
 
 ## Measured on a Raspberry Pi 5 (this script, 10 prepared requests)

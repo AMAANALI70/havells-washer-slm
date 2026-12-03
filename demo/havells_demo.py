@@ -42,7 +42,7 @@ SCRIPTED = [
     "Set an alarm on my phone for when this load is done.",
 ]
 
-SHOW_JSON = False
+SHOW_ALL = False
 USE_COLOUR =sys.stdout.isatty() and os.environ.get("NO_COLOR") is None
 
 
@@ -146,6 +146,19 @@ def describe(cmd):
     return "  ".join(parts)
 
 
+def print_pairs(cmd):
+    """The model's output as key : value pairs (fields it set; every field with --all)."""
+    if cmd is None:
+        return
+    items = [(k, v) for k, v in cmd.items()
+             if SHOW_ALL or not (v is None or v in ([], {}) or v == "UNSPECIFIED")]
+    note = "" if SHOW_ALL else " set (--all shows every field)"
+    print(c(f"    output   : {len(items)} of {len(cmd)} fields{note}", "2"))
+    width = max((len(k) for k, _ in items), default=0)
+    for k, v in items:
+        print(f"      {c(k.ljust(width), '33')} : {json.dumps(v, ensure_ascii=False)}")
+
+
 def show(models, text):
     print()
     print(c("Request: ", "1") + c(f"“{text}”", "36"))
@@ -157,9 +170,9 @@ def show(models, text):
         colour = {"ACCEPTED": "32", "HELD_FOR_CLARIFICATION": "33", "REJECTED": "31"}.get(d["status"], "0")
         print(f"  {c(m.name, '1;34')}  {c(f'{ms:.0f} ms', '2')}")
         print(f"    model    : {describe(cmd)}")
-        if SHOW_JSON and cmd is not None:
-            print(c("    full command (all fields):", "2"))
-            print("\n".join("      " + l for l in json.dumps(cmd, indent=2, ensure_ascii=False).splitlines()))
+        if raw is not None:
+            print(c(f"    raw text : {raw}", "2"))
+        print_pairs(cmd)
         print(f"    decision : {c(d['status'], colour)} → {d['action']}   "
               f"motor {'✔' if d['can_actuate_motor'] else '✘'}   heater {'✔' if d['can_heat_water'] else '✘'}")
         if d["reasons"]:
@@ -173,10 +186,10 @@ def main():
     ap.add_argument("--no-pause", action="store_true", help="with --scripted, do not wait for Enter between sentences")
     ap.add_argument("--text", help="run one request, then exit")
     ap.add_argument("--threads", type=int, default=os.cpu_count() or 4)
-    ap.add_argument("--json", action="store_true", help="also print the model's full 40-field command")
+    ap.add_argument("--all", action="store_true", help="list all 40 fields of each command, including empty ones")
     a = ap.parse_args()
-    global SHOW_JSON
-    SHOW_JSON = a.json
+    global SHOW_ALL
+    SHOW_ALL = a.all
 
     print(c("Havells washer SLM — on-device demo", "1;36"))
     print(c("Text → small language model → 40-field command → deterministic decision layer. No hardware is driven.", "2"))
