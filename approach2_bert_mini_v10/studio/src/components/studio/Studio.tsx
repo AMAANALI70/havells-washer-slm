@@ -212,7 +212,7 @@ export default function Studio() {
           setResult({ ...base, raw: JSON.stringify(r.command, null, 2), v10: r, deviceState });
           const d = r.decision;
           if (d.status === "ACCEPTED" && d.action === "EXECUTE_CYCLE" && d.can_actuate_motor) {
-            setSettings(v10ToSettings(d.dispatched_command));
+            setSettings(v10ToSettings(d.device_command ?? d.dispatched_command));
             setDrumRunning(true);
           } else {
             setDrumRunning(false);

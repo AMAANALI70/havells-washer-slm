@@ -16,8 +16,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CORE = HERE.parent
 FIXTURE = HERE / "fixtures" / "v10_gate_golden.json"
-SOURCES = ["v10_tables.cpp", "v10_regex.cpp", "v10_command.cpp", "v10_safety_gate.cpp"]
+DEFAULTS_FIXTURE = HERE / "fixtures" / "v10_defaults_golden.json"   # tools/generate_v10_defaults.py
+SOURCES = ["v10_tables.cpp", "v10_regex.cpp", "v10_command.cpp", "v10_safety_gate.cpp", "v10_defaults.cpp"]
 DATA = json.loads(FIXTURE.read_text(encoding="utf-8"))
+DEFAULTS_DATA = json.loads(DEFAULTS_FIXTURE.read_text(encoding="utf-8"))
 DEFAULTS = DATA["defaults"]
 FIELDS = list(DEFAULTS)
 PROFILE_KEYS = ("temperatures", "spin_speeds", "max_minutes", "programmes", "options", "allow_device_default_start",
@@ -141,6 +143,19 @@ class V10GateParity(unittest.TestCase):
             expected = {**case["expected"], "dispatched_command": expand(case["expected"]["dispatched_command"])}
             with self.subTest(case=case["id"]):
                 self.assertEqual(actual, expected)
+
+    def test_device_defaults_match_python(self):
+        cases = DEFAULTS_DATA["cases"]
+        lines = ["|".join(["D", hx(c["text"]), "~" if c["device_state"] is None else hx(c["device_state"]),
+                           enc_profile(c["profile"]), enc_confidence(c.get("confidence")),
+                           *enc_command(c["command"])]) for c in cases]
+        for case, actual in zip(cases, self.run_lines(lines)):
+            exp = case["expected"]
+            expected = {**exp, "dispatched_command": expand(exp["dispatched_command"]),
+                        "device_command": None if exp["device_command"] is None else expand(exp["device_command"])}
+            with self.subTest(case=case["id"]):
+                self.assertEqual(actual, expected)
+        self.assertGreaterEqual(sum(bool(c["expected"]["defaulted_fields"]) for c in cases), 250)
 
     def test_rules_match_python(self):
         cases = DATA["rules_cases"]

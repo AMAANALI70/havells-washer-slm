@@ -5,7 +5,8 @@
 import * as ort from "onnxruntime-web";
 import { loadVocab, tokenize } from "../tokenizer";
 import { decodeV10, type V10Decoded } from "./decoder";
-import { V10SafetyGate, type V10Decision } from "./gate";
+import { V10SafetyGate } from "./gate";
+import { applyDeviceDefaults, type V10DecisionWithDefaults } from "./defaults";
 import { parseV10Metadata, readOnnxMetadata, type V10ModelInfo } from "./onnx-meta";
 export { parseV10Metadata, inspectV10, type V10ModelInfo } from "./onnx-meta";
 import type { V10Output } from "./schema";
@@ -42,14 +43,16 @@ export interface V10Result {
   model: V10ModelInfo;
   decoded: V10Decoded;
   command: V10Output;
-  decision: V10Decision;
+  decision: V10DecisionWithDefaults;   // gate decision + device_command (settings the user did not mention filled from device defaults)
   tokens: string[];
   tokenIds: number[];
   latencyMs: number;
   gateMs: number;
 }
 
-const defaultGate = new V10SafetyGate();
+// Device defaults are on: a start with no programme runs the default programme, and unmentioned settings are
+// filled after the gate (see defaults.ts). The gate itself still never adds a setting.
+const defaultGate = new V10SafetyGate({ allow_device_default_start: true });
 
 export async function runV10(id: string, file: File, text: string, opts: V10RunOptions = {}): Promise<V10Result> {
   const [vocab, { sess, info }] = await Promise.all([loadVocab(), ensureSession(id, file, opts.onProgress)]);
@@ -69,7 +72,8 @@ export async function runV10(id: string, file: File, text: string, opts: V10RunO
   for (const name of info.outputOrder) if (out[name]) logits[name] = out[name]!.data as Float32Array;
   const decoded = decodeV10(info.spec, logits);
   const t1 = performance.now();
-  const decision = (opts.gate ?? defaultGate).evaluate(text, decoded.command, opts.deviceState ?? null);
+  const gate = opts.gate ?? defaultGate;
+  const decision = applyDeviceDefaults(gate.evaluate(text, decoded.command, opts.deviceState ?? null), gate.profile);
   const gateMs = performance.now() - t1;
   const inv: string[] = [];
   for (const [piece, i] of Object.entries(vocab)) inv[i] = piece;

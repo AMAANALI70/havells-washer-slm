@@ -4,12 +4,15 @@
 //   G|text|state|profile|conf|<command>  V10SafetyGate::evaluate
 //   R|text|enable|allowed|<command>    V10Rules::apply
 //   N|<command>                        v10Normalise
+//   D|text|state|profile|conf|<command>  evaluate, then v10ApplyDeviceDefaults (decision JSON plus device_command
+//                                        and defaulted_fields)
 // <command> is "R" ({"reject": true}) or the 40 fields in contract order, each "~" (None), "b:0|1", "n:<int>",
 // "s:<hex>", "l:<hex>,<hex>" (list; "x" = non-string item) or "d:<hexkey>=<value>;..." (constraints).
 // state is "~" or hex. profile is "-" or "T=v/v;S=v/v;M=a/b/c/d/e;P=hex/hex;O=hex/hex;D=0|1;C=0|1;R=<f>;I=<f>".
 // conf is "~" (None) or "<p_intent>/<p_reject>", each "~" (absent) or <f>; <f> = 16 hex digits of the IEEE-754
 // double (big-endian bits), so no decimal parsing is involved.
 // allowed is "field=1/2/3;...;program_concept=hex/hex". Prints one JSON object per line.
+#include "../v10_defaults.hpp"
 #include "../v10_safety_gate.hpp"
 
 #include <cstdlib>
@@ -240,7 +243,7 @@ int main() {
     g_arena.clear();
     const std::vector<std::string> f = split(line, '|');
     V10Command cmd;
-    if (f[0] == "G") {
+    if (f[0] == "G" || f[0] == "D") {
       if (f.size() < 6 || !parseCommand(f, 5, &cmd)) return 2;
       V10Confidence conf = {false, 0.0, false, 0.0};
       if (f[4] != "~") {
@@ -254,12 +257,16 @@ int main() {
       ProfileStore store;
       V10SafetyGate custom;
       const V10SafetyGate* gate = &default_gate;
+      V10Profile prof = V10Profile::defaults();
       if (f[3] != "-") {
-        if (!custom.init(parseProfile(f[3], &store))) { std::cerr << "profile gate init failed\n"; return 3; }
+        prof = parseProfile(f[3], &store);
+        if (!custom.init(prof)) { std::cerr << "profile gate init failed\n"; return 3; }
         gate = &custom;
       }
       V10Decision d;
       gate->evaluate(text.data(), text.size(), cmd, f[2] == "~" ? 0 : state.c_str(), f[4] == "~" ? 0 : &conf, ws, &d);
+      V10DeviceCommand dev;
+      if (f[0] == "D") v10ApplyDeviceDefaults(&d, prof, kV10DeviceDefaults, &dev);
       std::cout << "{\"status\":";
       jsonString(v10StatusName(d.status));
       std::cout << ",\"action\":";
@@ -280,6 +287,18 @@ int main() {
       jsonStrings(d.unresolved);
       std::cout << ",\"reasons\":";
       jsonStrings(d.reasons);
+      if (f[0] == "D") {
+        std::cout << ",\"device_command\":";
+        if (dev.present) jsonCommand(dev.command); else std::cout << "null";
+        std::cout << ",\"defaulted_fields\":{";
+        for (std::uint8_t i = 0; i < dev.defaulted_count; ++i) {
+          if (i) std::cout << ',';
+          jsonString(v10FieldName(dev.defaulted[i]));
+          std::cout << ':';
+          jsonValue(dev.command.field[dev.defaulted[i]]);
+        }
+        std::cout << '}';
+      }
       std::cout << "}\n";
     } else if (f[0] == "R") {
       if (f.size() < 5 || !parseCommand(f, 4, &cmd)) return 2;

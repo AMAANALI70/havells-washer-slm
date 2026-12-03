@@ -43,7 +43,7 @@ Points to show:
 - **Not run on the ESP32-S3 yet.** The ESP-DL export and on-device latency, memory and accuracy are the next milestone. The C++ gate already compiles for the S3 toolchain.
 - **Imperfect on new wording.** On new wording, 27% of commands are not fully right. Most misses are a detail (a programme name, a duration); the gate holds rather than guessing.
 - **Synthetic training data.** Real user data is the biggest lever.
-- **Starts with no programme are held.** "Wash my clothes" waits for a programme until a verified device-default policy exists. This is a product decision.
+- **Device defaults are placeholders.** Since 2026-12-03 a step after the gate fills unmentioned settings: "Wash my clothes" runs NORMAL with default spin, water, duration and rinses. The values in `device_defaults_v10.json` must be verified with Havells per machine. A default never turns the heater on.
 - **Remaining confusion:** "add a soak / add prewash" (setting vs start), conditional requests, and some questions. The gate now covers questions and "add …" wording; the rest needs data.
 
 ## Next steps to propose
@@ -51,4 +51,4 @@ Points to show:
 1. ESP-DL export of the INT8+INT16 model, then on-device latency and memory on the N32R16V.
 2. Firmware adapter integration with the machine controller.
 3. Collect real user utterances (even 500), label them, and retrain.
-4. Decide the device-default programme policy and the per-model device profile (which of the 61 programmes each machine supports).
+4. Replace the placeholder device defaults with Havells' real per-programme values, and set the per-model device profile (which of the 61 programmes each machine supports).

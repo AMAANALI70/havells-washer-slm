@@ -15,6 +15,9 @@ import { setVocab } from "@/lib/washer/tokenizer";
 import { readOnnxMetadata } from "@/lib/washer/v10/onnx-meta";
 import { parseV10Metadata, runV10, type V10ModelInfo } from "@/lib/washer/v10/runtime";
 import { validateOutput } from "@/lib/washer/v10/schema";
+import { V10SafetyGate } from "@/lib/washer/v10/gate";
+
+const plainGate = new V10SafetyGate();
 
 const EXPORT = path.resolve(__dirname, "../../../SLM/experiments/experiment_v10_1_bert_mini/export");
 // deployment model V10.5; falls back to V10.4 (exact checks then skip unless the golden was made from it)
@@ -63,13 +66,17 @@ describe.skipIf(!have)("v10 ONNX end-to-end parity with the Python pipeline", ()
 
   for (const [i, g] of golden.cases.entries()) {
     it(`${i + 1}. ${g.text}`, async () => {
-      const r = await runV10("v10-e2e", file, g.text);
+      // The golden holds the Python gate decision with the default profile; device defaults (device_command,
+      // defaulted_fields) are checked by v10-defaults-parity.test.ts, so compare the gate part here.
+      const r = await runV10("v10-e2e", file, g.text, { gate: plainGate });
       expect(r.tokenIds).toEqual(g.input_ids);
       expect(() => validateOutput(r.command)).not.toThrow();
       if (r.decision.can_heat_water) expect(r.decision.can_actuate_motor).toBe(true);
       if (sameModel) {
         expect(r.command).toEqual(g.command);
-        expect(r.decision).toEqual(g.decision);
+        const { device_command: _dev, defaulted_fields: _filled, ...gateDecision } = r.decision;
+        const defaultsNote = /^(Device defaults filled|Programme default would heat)/;
+        expect({ ...gateDecision, reasons: gateDecision.reasons.filter((s) => !defaultsNote.test(s)) }).toEqual(g.decision);
       }
     }, 60_000);
   }

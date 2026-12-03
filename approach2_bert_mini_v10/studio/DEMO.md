@@ -20,7 +20,16 @@ questions never start the drum, and mixed or ambiguous instructions (two program
 ```
 sentence -> WordPiece tokenizer -> V10.x ONNX (BERT-mini, 36 softmax heads + 3 multi-label heads)
          -> decode (argmax / sigmoid >= 0.5) -> normalise -> V10 safety gate -> motor / heater decision
+         -> device defaults (accepted starts only) -> command sent to the washer
 ```
+
+**Device defaults** (`src/lib/washer/v10/defaults.ts`, table `device_defaults.json`, **placeholder values**):
+after the gate accepts a cycle start, settings the user did not mention are filled from the programme's defaults,
+shown in a "Device defaults filled" box and in "Sent to the washer". "Wash my clothes" now runs NORMAL instead of
+being held. A default never turns the heater on (a warm default becomes COLD unless heat was asked for), never
+overrides a user value and never fills a restricted field. Parity with the Python `v10_defaults.py`:
+`src/test/v10-defaults-parity.test.ts`. The table is a copy of
+`SLM/experiments/experiment_v10_1_bert_mini/device_defaults_v10.json`; change it there and copy it over.
 
 The model only *proposes* a 40-field command (or `{"reject": true}`); the deterministic **v10 safety gate**
 decides whether the drum motor and heater may run. The gate is a line-by-line TypeScript port of

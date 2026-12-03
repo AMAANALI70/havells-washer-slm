@@ -169,9 +169,22 @@ export function V10ResultView({ r, deviceState }: { r: V10Result; deviceState: s
         </div>
       )}
 
+      {Object.keys(d.defaulted_fields ?? {}).length > 0 && (
+        <div className="rounded-xl border p-3 text-[12.5px]">
+          <p className="mb-1 font-medium">Device defaults filled (not mentioned by the user)</p>
+          <ul className="space-y-0.5">
+            {Object.entries(d.defaulted_fields).map(([k, v]) => (
+              <li key={k}>{LABEL[k] ?? k} <span className="font-mono text-[10.5px] opacity-60">{k}</span> = <span className="font-medium">{fmtValue(k, v)}</span></li>
+            ))}
+          </ul>
+          <p className="mt-1 text-[11px] text-muted-foreground">Placeholder table; a default never turns the heater on.</p>
+        </div>
+      )}
+
       <div className="space-y-1 text-[12px]">
         {!reject && <Expand title="Full 40-field command (model, after normalise)"><pre className="font-mono">{JSON.stringify(cmd, null, 2)}</pre></Expand>}
         <Expand title="Dispatched to the controller (after the gate)"><pre className="font-mono">{JSON.stringify(d.dispatched_command, null, 2)}</pre></Expand>
+        {d.device_command && <Expand title="Sent to the washer (after device defaults)"><pre className="font-mono">{JSON.stringify(d.device_command, null, 2)}</pre></Expand>}
         <Expand title="Intent probabilities (top 5)">
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 font-mono">
             {r.decoded.intentTop.slice(0, 5).map((x) => <Fragment key={x.label}><dt>{x.label}</dt><dd className="text-right">{(x.p * 100).toFixed(2)}%</dd></Fragment>)}
